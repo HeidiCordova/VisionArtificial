@@ -1,0 +1,59 @@
+nohup: no se tendrá en cuenta la entrada
+✅ paho-mqtt disponible
+🎯 MENTOR MONITOR - Sistema de Detección Inteligente
+Versión: 1.0.0 | Arquitectura modular
+
+🚀 Iniciando detector de BOTELLAS...
+✅ Usando paho-mqtt 2.0+ API
+📤 Conectando MQTT para bottle_detector...
+📡 Intento 1/3 - Conectando a localhost:1883
+✅ MQTT conectado a localhost:1883
+🔧 Estado del sistema: conectado - Sistema de detección iniciado
+🚀 Sistema MQTT iniciado correctamente
+✅ MQTT conectado y habilitado para bottle_detector
+🍶 MENTOR DETECTOR DE BOTELLAS
+============================================================
+📡 rtsp://Mentor2025:123456@192.168.100.27:554/stream2
+⚡ ADAPTATIVO: Rápidos (cambio inmediato) + Lentos (presencia temporal)
+🎯 Optimizado para BOTELLAS
+🔒 INSTANCIA ÚNICA ACTIVA
+📡 Conectando a: rtsp://Mentor2025:123456@192.168.100.27:554/stream2
+✅ Mensaje enviado a 'mentor/sistema/estado'
+📤 Mensaje 1 publicado exitosamente
+✅ CONECTADO al stream RTSP
+✅ CONECTADO - MODO DETECCIÓN BOTELLAS
+📺 V: toggle visual | R: reset | Q/ESC: salir | T: test manual
+📏 DETECTOR DE BOTELLAS configurado:
+   🎯 Línea virtual: X = 320
+   🍶 Zona botellas: X(285-355) Y(120-240)
+📊 Métricas enviadas: 0 detecciones, 0.0 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 2 publicado exitosamente
+📊 Frame 156 | FPS: 5.7 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 5.7 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 3 publicado exitosamente
+📊 Frame 231 | FPS: 7.1 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 7.1 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 4 publicado exitosamente
+📊 Frame 307 | FPS: 8.2 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 8.2 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 5 publicado exitosamente
+📊 Frame 383 | FPS: 9.0 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 9.0 FPS
+📤 Mensaje 6 publicado exitosamente
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📡 Conexión RTSP liberada
+🔧 Estado del sistema: desconectando - Sistema cerrándose normalmente
+✅ Mensaje enviado a 'mentor/sistema/estado'
+📤 Mensaje 7 publicado exitosamente
+📡 MQTT desconectado correctamente. Código: 0
+📡 MQTT desconectado correctamente
+
+✅ RESUMEN BOTELLAS:
+   🍶 TOTAL: 0
+   ⚡ Velocidad: 0.00 obj/seg
+   📊 FPS promedio: 8.7
+   🎯 Método: Detección directa por cambios

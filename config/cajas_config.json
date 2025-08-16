@@ -1,0 +1,41 @@
+{
+  "comment": "📦 Parámetros específicos para detección de cajas",
+  "objeto": {
+    "nombre": "caja",
+    "emoji": "📦",
+    "descripcion": "Detección optimizada para cajas 40x20x28cm",
+    "dimensiones": {
+      "largo_cm": 40,
+      "profundidad_cm": 20,
+      "ancho_cm": 28,
+      "volumen_cm3": 22400
+    }
+  },
+  "deteccion": {
+    "umbral_diferencia": 25,
+    "area_minima_cambio": 2500,
+    "area_objeto_presente": 1200,
+    "tiempo_anti_rebote_segundos": 0.15,
+    "tiempo_objeto_lento_segundos": 0.4,
+    "tiempo_anti_rebote_lento_segundos": 1.0
+  },
+  "zona_conteo": {
+    "ancho_zona_pixeles": 160,
+    "offset_superior": 80,
+    "offset_inferior": 80,
+    "posicion_linea": "centro"
+  },
+  "procesamiento": {
+    "aplicar_filtro_gaussiano": true,
+    "kernel_gaussiano": [5, 5],
+    "kernel_morfologia": [7, 7],
+    "aplicar_morfologia": true,
+    "operaciones_morfologicas": ["close", "open"]
+  },
+  "optimizaciones": {
+    "para_objetos_grandes": true,
+    "deteccion_temporal_prioritaria": true,
+    "prioridad_velocidad": "media",
+    "reducir_ruido": true
+  }
+}

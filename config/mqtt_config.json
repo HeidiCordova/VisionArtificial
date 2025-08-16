@@ -1,0 +1,48 @@
+{
+  "comment": "📤 Configuración MQTT para integración con Node-RED",
+  "broker": {
+    "host": "localhost",
+    "port": 1883,
+    "keepalive": 60,
+    "timeout_conexion": 5,
+    "cliente_id": "mentor_monitor"
+  },
+  "topics": {
+    "botellas": "mentor/deteccion/botellas",
+    "cajas": "mentor/deteccion/cajas",
+    "sistema": "mentor/sistema/estado",
+    "metricas": "mentor/metricas/tiempo_real"
+  },
+  "qos": {
+    "detecciones": 1,
+    "metricas": 0,
+    "sistema": 1
+  },
+  "retain": {
+    "detecciones": false,
+    "sistema": true,
+    "metricas": false
+  },
+  "configuracion": {
+    "envio_asincrono": true,
+    "intervalo_metricas_segundos": 5,
+    "cola_maxima_mensajes": 100,
+    "timeout_publicacion": 1
+  },
+  "node_red": {
+    "dashboard_url": "http://localhost:1880/ui",
+    "admin_url": "http://localhost:1880",
+    "flujos_sugeridos": [
+      "mqtt input -> debug",
+      "mqtt input -> dashboard chart",
+      "mqtt input -> dashboard gauge",
+      "mqtt input -> function -> dashboard table"
+    ]
+  },
+  "ejemplos_topics": {
+    "escuchar_botellas": "mentor/deteccion/botellas",
+    "escuchar_cajas": "mentor/deteccion/cajas",
+    "escuchar_todo": "mentor/+/+",
+    "estado_sistema": "mentor/sistema/estado"
+  }
+}

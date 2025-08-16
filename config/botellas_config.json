@@ -1,0 +1,32 @@
+{
+  "comment": "🍶 Parámetros específicos para detección de botellas",
+  "objeto": {
+    "nombre": "botella",
+    "emoji": "🍶",
+    "descripcion": "Detección optimizada para botellas pequeñas y rápidas"
+  },
+  "deteccion": {
+    "umbral_diferencia": 30,
+    "area_minima_cambio": 1000,
+    "area_objeto_presente": 500,
+    "tiempo_anti_rebote_segundos": 0.1,
+    "tiempo_objeto_lento_segundos": 0.3,
+    "tiempo_anti_rebote_lento_segundos": 0.8
+  },
+  "zona_conteo": {
+    "ancho_zona_pixeles": 70,
+    "offset_superior": 120,
+    "offset_inferior": 120,
+    "posicion_linea": "centro"
+  },
+  "procesamiento": {
+    "aplicar_filtro_gaussiano": false,
+    "kernel_morfologia": [3, 3],
+    "aplicar_morfologia": false
+  },
+  "optimizaciones": {
+    "para_objetos_rapidos": true,
+    "deteccion_inmediata": true,
+    "prioridad_velocidad": "alta"
+  }
+}

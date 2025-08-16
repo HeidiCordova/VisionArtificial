@@ -1,0 +1,23 @@
+# 📦 Dependencias del Sistema Mentor Monitor
+
+# Visión por computadora
+opencv-python==4.8.1.78
+numpy==1.24.3
+
+# MQTT para Node-RED
+paho-mqtt==1.6.1
+
+# Utilidades adicionales (opcional)
+# Logs avanzados
+# colorlog==6.7.0
+
+# Base de datos (si se requiere persistencia)
+# sqlite3 (incluido en Python)
+
+# Comunicación adicional (opcional)
+# requests==2.31.0
+# websocket-client==1.6.1
+
+# Desarrollo y testing (opcional)
+# pytest==7.4.0
+# pytest-cov==4.1.0

@@ -1,0 +1,363 @@
+🎯 MENTOR MONITOR - Sistema de Detección Inteligente
+Versión: 1.0.0 | Arquitectura modular
+
+🚀 Iniciando detector de BOTELLAS...
+📤 Conectando MQTT para bottle_detector...
+📡 Conectando a broker MQTT: localhost:1883
+✅ MQTT conectado a localhost:1883
+✅ MQTT conectado y habilitado para bottle_detector
+🍶 MENTOR DETECTOR DE BOTELLAS
+============================================================
+📡 rtsp://Mentor2025:123456@192.168.100.27:554/stream2
+⚡ ADAPTATIVO: Rápidos (cambio inmediato) + Lentos (presencia temporal)
+🎯 Optimizado para BOTELLAS
+🔒 INSTANCIA ÚNICA ACTIVA
+📡 Conectando a: rtsp://Mentor2025:123456@192.168.100.27:554/stream2
+✅ CONECTADO al stream RTSP
+✅ CONECTADO - MODO DETECCIÓN BOTELLAS
+📺 V: toggle visual | R: reset | Q/ESC: salir | T: test manual
+📏 DETECTOR DE BOTELLAS configurado:
+   🎯 Línea virtual: X = 320
+   🍶 Zona botellas: X(285-355) Y(120-240)
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #1 DETECTADO!
+   📊 Área de cambio: 1772 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #1 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #2 DETECTADO!
+   📊 Área de cambio: 5290 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #2 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #3 DETECTADO!
+   📊 Área de cambio: 1155 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #3 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #4 DETECTADO!
+   📊 Área de cambio: 2539 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #4 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #5 DETECTADO!
+   📊 Área de cambio: 1946 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #5 enviado a Node-RED
+🚀 BOTELLA RÁPIDO #6 DETECTADO!
+   📊 Área de cambio: 2474 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #6 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #7 DETECTADO!
+   📊 Área de cambio: 4827 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #7 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+📊 Frame 73 | FPS: 9.9 | Botellas: 7 | Velocidad: 0.95 bot/seg
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #8 DETECTADO!
+   📊 Área de cambio: 4197 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #8 enviado a Node-RED
+🚀 BOTELLA RÁPIDO #9 DETECTADO!
+   📊 Área de cambio: 2958 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #9 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #10 DETECTADO!
+   📊 Área de cambio: 1948 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #10 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #11 DETECTADO!
+   📊 Área de cambio: 2051 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #11 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #12 DETECTADO!
+   📊 Área de cambio: 2599 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #12 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+📊 Frame 149 | FPS: 12.0 | Botellas: 12 | Velocidad: 0.96 bot/seg
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #13 DETECTADO!
+   📊 Área de cambio: 1007 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #13 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #14 DETECTADO!
+   📊 Área de cambio: 3884 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #14 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #15 DETECTADO!
+   📊 Área de cambio: 5244 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #15 enviado a Node-RED
+🚀 BOTELLA RÁPIDO #16 DETECTADO!
+   📊 Área de cambio: 6182 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #16 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+📊 Frame 224 | FPS: 12.8 | Botellas: 16 | Velocidad: 0.92 bot/seg
+📊 Frame 300 | FPS: 13.3 | Botellas: 16 | Velocidad: 0.71 bot/seg
+📊 Frame 375 | FPS: 13.6 | Botellas: 16 | Velocidad: 0.58 bot/seg
+📊 Frame 451 | FPS: 13.8 | Botellas: 16 | Velocidad: 0.49 bot/seg
+📊 Frame 526 | FPS: 14.0 | Botellas: 16 | Velocidad: 0.43 bot/seg
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #17 DETECTADO!
+   📊 Área de cambio: 2576 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #17 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #18 DETECTADO!
+   📊 Área de cambio: 1132 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #18 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #19 DETECTADO!
+   📊 Área de cambio: 1112 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #19 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #20 DETECTADO!
+   📊 Área de cambio: 1286 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #20 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+📊 Frame 602 | FPS: 14.1 | Botellas: 20 | Velocidad: 0.47 bot/seg
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+📊 Frame 677 | FPS: 14.2 | Botellas: 20 | Velocidad: 0.42 bot/seg
+📊 Frame 753 | FPS: 14.3 | Botellas: 20 | Velocidad: 0.38 bot/seg
+📊 Frame 829 | FPS: 14.3 | Botellas: 20 | Velocidad: 0.35 bot/seg
+📊 Frame 905 | FPS: 14.4 | Botellas: 20 | Velocidad: 0.32 bot/seg
+📊 Frame 980 | FPS: 14.4 | Botellas: 20 | Velocidad: 0.29 bot/seg
+📊 Frame 1055 | FPS: 14.5 | Botellas: 20 | Velocidad: 0.27 bot/seg
+📊 Frame 1130 | FPS: 14.5 | Botellas: 20 | Velocidad: 0.26 bot/seg
+📊 Frame 1206 | FPS: 14.5 | Botellas: 20 | Velocidad: 0.24 bot/seg
+📊 Frame 1281 | FPS: 14.6 | Botellas: 20 | Velocidad: 0.23 bot/seg
+📊 Frame 1357 | FPS: 14.6 | Botellas: 20 | Velocidad: 0.22 bot/seg
+📊 Frame 1432 | FPS: 14.6 | Botellas: 20 | Velocidad: 0.20 bot/seg
+📊 Frame 1507 | FPS: 14.6 | Botellas: 20 | Velocidad: 0.19 bot/seg
+📊 Frame 1583 | FPS: 14.6 | Botellas: 20 | Velocidad: 0.19 bot/seg
+📊 Frame 1659 | FPS: 14.7 | Botellas: 20 | Velocidad: 0.18 bot/seg
+📊 Frame 1735 | FPS: 14.7 | Botellas: 20 | Velocidad: 0.17 bot/seg
+📊 Frame 1811 | FPS: 14.7 | Botellas: 20 | Velocidad: 0.16 bot/seg
+📊 Frame 1886 | FPS: 14.7 | Botellas: 20 | Velocidad: 0.16 bot/seg
+📊 Frame 1962 | FPS: 14.7 | Botellas: 20 | Velocidad: 0.15 bot/seg
+📊 Frame 2037 | FPS: 14.7 | Botellas: 20 | Velocidad: 0.14 bot/seg
+📊 Frame 2113 | FPS: 14.7 | Botellas: 20 | Velocidad: 0.14 bot/seg
+📊 Frame 2189 | FPS: 14.7 | Botellas: 20 | Velocidad: 0.13 bot/seg
+📊 Frame 2264 | FPS: 14.7 | Botellas: 20 | Velocidad: 0.13 bot/seg
+📊 Frame 2339 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.13 bot/seg
+📊 Frame 2415 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.12 bot/seg
+📊 Frame 2491 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.12 bot/seg
+📊 Frame 2567 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.12 bot/seg
+📊 Frame 2642 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.11 bot/seg
+📊 Frame 2717 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.11 bot/seg
+📊 Frame 2792 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.11 bot/seg
+📊 Frame 2867 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.10 bot/seg
+📊 Frame 2943 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.10 bot/seg
+📊 Frame 3019 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.10 bot/seg
+📊 Frame 3094 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.10 bot/seg
+📊 Frame 3170 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.09 bot/seg
+📊 Frame 3246 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.09 bot/seg
+📊 Frame 3321 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.09 bot/seg
+📊 Frame 3396 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.09 bot/seg
+📊 Frame 3472 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.09 bot/seg
+📊 Frame 3548 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.08 bot/seg
+📊 Frame 3624 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.08 bot/seg
+📊 Frame 3699 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.08 bot/seg
+📊 Frame 3775 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.08 bot/seg
+📊 Frame 3851 | FPS: 14.8 | Botellas: 20 | Velocidad: 0.08 bot/seg
+📊 Frame 3927 | FPS: 14.9 | Botellas: 20 | Velocidad: 0.08 bot/seg
+📊 Frame 4002 | FPS: 14.9 | Botellas: 20 | Velocidad: 0.07 bot/seg
+📊 Frame 4078 | FPS: 14.9 | Botellas: 20 | Velocidad: 0.07 bot/seg
+📊 Frame 4153 | FPS: 14.9 | Botellas: 20 | Velocidad: 0.07 bot/seg
+📊 Frame 4229 | FPS: 14.9 | Botellas: 20 | Velocidad: 0.07 bot/seg
+📊 Frame 4304 | FPS: 14.9 | Botellas: 20 | Velocidad: 0.07 bot/seg
+📊 Frame 4380 | FPS: 14.9 | Botellas: 20 | Velocidad: 0.07 bot/seg
+📊 Frame 4456 | FPS: 14.9 | Botellas: 20 | Velocidad: 0.07 bot/seg
+📊 Frame 4531 | FPS: 14.9 | Botellas: 20 | Velocidad: 0.07 bot/seg
+🚀 BOTELLA RÁPIDO #21 DETECTADO!
+   📊 Área de cambio: 1345 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #21 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #22 DETECTADO!
+   📊 Área de cambio: 2258 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #22 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #23 DETECTADO!
+   📊 Área de cambio: 1610 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #23 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #24 DETECTADO!
+   📊 Área de cambio: 1625 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #24 enviado a Node-RED
+🚀 BOTELLA RÁPIDO #25 DETECTADO!
+   📊 Área de cambio: 2967 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #25 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #26 DETECTADO!
+   📊 Área de cambio: 3997 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #26 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #27 DETECTADO!
+   📊 Área de cambio: 3537 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #27 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #28 DETECTADO!
+   📊 Área de cambio: 2967 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #28 enviado a Node-RED
+🚀 BOTELLA RÁPIDO #29 DETECTADO!
+   📊 Área de cambio: 4499 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #29 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #30 DETECTADO!
+   📊 Área de cambio: 3083 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #30 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #31 DETECTADO!
+   📊 Área de cambio: 4028 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #31 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #32 DETECTADO!
+   📊 Área de cambio: 1202 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #32 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #33 DETECTADO!
+   📊 Área de cambio: 3991 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #33 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #34 DETECTADO!
+   📊 Área de cambio: 2003 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #34 enviado a Node-RED
+🚀 BOTELLA RÁPIDO #35 DETECTADO!
+   📊 Área de cambio: 1275 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #35 enviado a Node-RED
+🚀 BOTELLA RÁPIDO #36 DETECTADO!
+   📊 Área de cambio: 4053 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #36 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #37 DETECTADO!
+   📊 Área de cambio: 2230 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #37 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #38 DETECTADO!
+   📊 Área de cambio: 1239 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #38 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #39 DETECTADO!
+   📊 Área de cambio: 3463 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #39 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #40 DETECTADO!
+   📊 Área de cambio: 1191 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #40 enviado a Node-RED
+📊 Frame 4606 | FPS: 14.9 | Botellas: 40 | Velocidad: 0.13 bot/seg
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #41 DETECTADO!
+   📊 Área de cambio: 1431 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #41 enviado a Node-RED
+📊 Frame 4682 | FPS: 14.9 | Botellas: 41 | Velocidad: 0.13 bot/seg
+📊 Frame 4757 | FPS: 14.9 | Botellas: 41 | Velocidad: 0.13 bot/seg
+📊 Frame 4833 | FPS: 14.9 | Botellas: 41 | Velocidad: 0.13 bot/seg
+📊 Frame 4909 | FPS: 14.9 | Botellas: 41 | Velocidad: 0.12 bot/seg
+🚀 BOTELLA RÁPIDO #42 DETECTADO!
+   📊 Área de cambio: 1371 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #42 enviado a Node-RED
+🚀 BOTELLA RÁPIDO #43 DETECTADO!
+   📊 Área de cambio: 1200 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #43 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #44 DETECTADO!
+   📊 Área de cambio: 1273 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #44 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #45 DETECTADO!
+   📊 Área de cambio: 2735 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #45 enviado a Node-RED
+🚀 BOTELLA RÁPIDO #46 DETECTADO!
+   📊 Área de cambio: 7434 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #46 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #47 DETECTADO!
+   📊 Área de cambio: 1054 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #47 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #48 DETECTADO!
+   📊 Área de cambio: 6639 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #48 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #49 DETECTADO!
+   📊 Área de cambio: 5416 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLA #49 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #50 DETECTADO!
+   📊 Área de cambio: 2550 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO

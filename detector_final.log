@@ -1,0 +1,1391 @@
+nohup: no se tendrá en cuenta la entrada
+✅ paho-mqtt disponible
+🎯 MENTOR MONITOR - Sistema de Detección Inteligente
+Versión: 1.0.0 | Arquitectura modular
+
+🚀 Iniciando detector de BOTELLAS...
+✅ Usando paho-mqtt 2.0+ API
+📤 Conectando MQTT para bottle_detector...
+📡 Intento 1/3 - Conectando a localhost:1883
+✅ MQTT conectado a localhost:1883
+🔧 Estado del sistema: conectado - Sistema de detección iniciado
+🚀 Sistema MQTT iniciado correctamente
+✅ MQTT conectado y habilitado para bottle_detector
+🍶 MENTOR DETECTOR DE BOTELLAS
+============================================================
+📡 rtsp://Mentor2025:123456@192.168.100.27:554/stream2
+⚡ ADAPTATIVO: Rápidos (cambio inmediato) + Lentos (presencia temporal)
+🎯 Optimizado para BOTELLAS
+🔒 INSTANCIA ÚNICA ACTIVA
+📡 Conectando a: rtsp://Mentor2025:123456@192.168.100.27:554/stream2
+✅ Mensaje enviado a 'mentor/sistema/estado'
+📤 Mensaje 1 publicado exitosamente
+✅ CONECTADO al stream RTSP
+✅ CONECTADO - MODO DETECCIÓN BOTELLAS
+📺 V: toggle visual | R: reset | Q/ESC: salir | T: test manual
+📏 DETECTOR DE BOTELLAS configurado:
+   🎯 Línea virtual: X = 320
+   🍶 Zona botellas: X(285-355) Y(120-240)
+📊 Métricas enviadas: 0 detecciones, 6.2 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 2 publicado exitosamente
+📊 Frame 73 | FPS: 9.3 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 10.6 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 3 publicado exitosamente
+📊 Frame 149 | FPS: 11.5 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 12.0 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 4 publicado exitosamente
+📊 Frame 225 | FPS: 12.5 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 12.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 5 publicado exitosamente
+📊 Frame 301 | FPS: 13.1 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 13.2 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 6 publicado exitosamente
+📊 Frame 377 | FPS: 13.4 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 13.5 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 7 publicado exitosamente
+📊 Frame 452 | FPS: 13.6 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 13.7 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 8 publicado exitosamente
+📊 Frame 528 | FPS: 13.8 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 13.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 9 publicado exitosamente
+📊 Frame 603 | FPS: 14.0 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.0 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 10 publicado exitosamente
+📊 Frame 678 | FPS: 14.1 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.1 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 11 publicado exitosamente
+📊 Frame 754 | FPS: 14.2 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.2 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 12 publicado exitosamente
+📊 Frame 830 | FPS: 14.2 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.3 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 13 publicado exitosamente
+📊 Frame 906 | FPS: 14.3 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.3 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 14 publicado exitosamente
+📊 Frame 981 | FPS: 14.3 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.4 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 15 publicado exitosamente
+📊 Frame 1057 | FPS: 14.4 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.4 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 16 publicado exitosamente
+📊 Frame 1133 | FPS: 14.4 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.4 FPS
+📤 Mensaje 17 publicado exitosamente
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📊 Frame 1208 | FPS: 14.5 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.5 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 18 publicado exitosamente
+📊 Frame 1283 | FPS: 14.5 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.5 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 19 publicado exitosamente
+📊 Frame 1358 | FPS: 14.5 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.5 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 20 publicado exitosamente
+📊 Frame 1434 | FPS: 14.5 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.5 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 21 publicado exitosamente
+📊 Frame 1509 | FPS: 14.6 | Botellas: 0 | Velocidad: 0.00 bot/seg
+📊 Métricas enviadas: 0 detecciones, 14.6 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 22 publicado exitosamente
+📊 Frame 1584 | FPS: 14.6 | Botellas: 0 | Velocidad: 0.00 bot/seg
+🚀 BOTELLAS RÁPIDO #1 DETECTADO!
+   📊 Área de cambio: 3774 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #1 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 23 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #2 DETECTADO!
+   📊 Área de cambio: 1934 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #2 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 24 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #3 DETECTADO!
+   📊 Área de cambio: 1682 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #3 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 25 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #4 DETECTADO!
+   📊 Área de cambio: 2308 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #4 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 26 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #5 DETECTADO!
+   📊 Área de cambio: 4288 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #5 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 27 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Métricas enviadas: 5 detecciones, 14.6 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 28 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #6 DETECTADO!
+   📊 Área de cambio: 1871 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #6 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 29 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #7 DETECTADO!
+   📊 Área de cambio: 2189 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #7 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 30 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #8 DETECTADO!
+   📊 Área de cambio: 1567 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #8 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 31 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Frame 1660 | FPS: 14.6 | Botellas: 8 | Velocidad: 0.07 bot/seg
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #9 DETECTADO!
+   📊 Área de cambio: 1548 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #9 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 32 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #10 DETECTADO!
+   📊 Área de cambio: 1372 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #10 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 33 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #11 DETECTADO!
+   📊 Área de cambio: 1282 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #11 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 34 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #12 DETECTADO!
+   📊 Área de cambio: 1906 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #12 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 35 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #13 DETECTADO!
+   📊 Área de cambio: 2355 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #13 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 36 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #14 DETECTADO!
+   📊 Área de cambio: 3724 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #14 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 37 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📊 Métricas enviadas: 14 detecciones, 14.6 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 38 publicado exitosamente
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #15 DETECTADO!
+   📊 Área de cambio: 1062 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #15 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 39 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Frame 1736 | FPS: 14.6 | Botellas: 15 | Velocidad: 0.13 bot/seg
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #16 DETECTADO!
+   📊 Área de cambio: 1794 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #16 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 40 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Métricas enviadas: 16 detecciones, 14.6 FPS
+📤 Mensaje 41 publicado exitosamente
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #17 DETECTADO!
+   📊 Área de cambio: 2488 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #17 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 42 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #18 DETECTADO!
+   📊 Área de cambio: 1620 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #18 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 43 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Frame 1812 | FPS: 14.6 | Botellas: 18 | Velocidad: 0.15 bot/seg
+📊 Métricas enviadas: 18 detecciones, 14.6 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 44 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Frame 1887 | FPS: 14.6 | Botellas: 18 | Velocidad: 0.14 bot/seg
+📊 Métricas enviadas: 18 detecciones, 14.7 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 45 publicado exitosamente
+📊 Frame 1963 | FPS: 14.7 | Botellas: 18 | Velocidad: 0.13 bot/seg
+📊 Métricas enviadas: 18 detecciones, 14.7 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 46 publicado exitosamente
+📊 Frame 2039 | FPS: 14.7 | Botellas: 18 | Velocidad: 0.13 bot/seg
+📊 Métricas enviadas: 18 detecciones, 14.7 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 47 publicado exitosamente
+📊 Frame 2114 | FPS: 14.7 | Botellas: 18 | Velocidad: 0.13 bot/seg
+🚀 BOTELLAS RÁPIDO #19 DETECTADO!
+   📊 Área de cambio: 8395 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #19 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 48 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #20 DETECTADO!
+   📊 Área de cambio: 8292 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #20 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 49 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🐌 BOTELLAS LENTO #21 DETECTADO!
+   📊 Tiempo en zona: 0.40s
+   ⏱️  Tipo: MOVIMIENTO LENTO
+📤 MQTT → BOTELLAS #21 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 50 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #22 DETECTADO!
+   📊 Área de cambio: 1141 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #22 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 51 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #23 DETECTADO!
+   📊 Área de cambio: 2682 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #23 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 52 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #24 DETECTADO!
+   📊 Área de cambio: 1003 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #24 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 53 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📊 Métricas enviadas: 24 detecciones, 14.7 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 54 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #25 DETECTADO!
+   📊 Área de cambio: 1563 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #25 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 55 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #26 DETECTADO!
+   📊 Área de cambio: 3381 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #26 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 56 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #27 DETECTADO!
+   📊 Área de cambio: 1376 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #27 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 57 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Frame 2190 | FPS: 14.7 | Botellas: 27 | Velocidad: 0.18 bot/seg
+📊 Métricas enviadas: 27 detecciones, 14.7 FPS
+📤 Mensaje 58 publicado exitosamente
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📊 Frame 2265 | FPS: 14.7 | Botellas: 27 | Velocidad: 0.18 bot/seg
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #28 DETECTADO!
+   📊 Área de cambio: 1501 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #28 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 59 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #29 DETECTADO!
+   📊 Área de cambio: 1818 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #29 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 60 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Métricas enviadas: 29 detecciones, 14.7 FPS
+📤 Mensaje 61 publicado exitosamente
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📊 Frame 2341 | FPS: 14.7 | Botellas: 29 | Velocidad: 0.18 bot/seg
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #30 DETECTADO!
+   📊 Área de cambio: 1906 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #30 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 62 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #31 DETECTADO!
+   📊 Área de cambio: 4395 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #31 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 63 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #32 DETECTADO!
+   📊 Área de cambio: 3077 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #32 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 64 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #33 DETECTADO!
+   📊 Área de cambio: 2476 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #33 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 65 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📊 Métricas enviadas: 33 detecciones, 14.7 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 66 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #34 DETECTADO!
+   📊 Área de cambio: 1071 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #34 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 67 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #35 DETECTADO!
+   📊 Área de cambio: 1810 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #35 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 68 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #36 DETECTADO!
+   📊 Área de cambio: 3392 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #36 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 69 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #37 DETECTADO!
+   📊 Área de cambio: 4847 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #37 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 70 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #38 DETECTADO!
+   📊 Área de cambio: 3961 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #38 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 71 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #39 DETECTADO!
+   📊 Área de cambio: 3022 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #39 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 72 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #40 DETECTADO!
+   📊 Área de cambio: 3675 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #40 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 73 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #41 DETECTADO!
+   📊 Área de cambio: 3287 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #41 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 74 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #42 DETECTADO!
+   📊 Área de cambio: 2239 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #42 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 75 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #43 DETECTADO!
+   📊 Área de cambio: 4104 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #43 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 76 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #44 DETECTADO!
+   📊 Área de cambio: 1105 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #44 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📊 Frame 2417 | FPS: 14.7 | Botellas: 44 | Velocidad: 0.27 bot/seg
+📤 Mensaje 77 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #45 DETECTADO!
+   📊 Área de cambio: 3537 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #45 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 78 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #46 DETECTADO!
+   📊 Área de cambio: 3633 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #46 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 79 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #47 DETECTADO!
+   📊 Área de cambio: 1729 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #47 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 80 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #48 DETECTADO!
+   📊 Área de cambio: 1210 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #48 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 81 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #49 DETECTADO!
+   📊 Área de cambio: 2173 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #49 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 82 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #50 DETECTADO!
+   📊 Área de cambio: 2420 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #50 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 83 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Métricas enviadas: 50 detecciones, 14.7 FPS
+📤 Mensaje 84 publicado exitosamente
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+🚀 BOTELLAS RÁPIDO #51 DETECTADO!
+   📊 Área de cambio: 2957 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #51 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 85 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #52 DETECTADO!
+   📊 Área de cambio: 2553 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #52 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 86 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #53 DETECTADO!
+   📊 Área de cambio: 1570 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #53 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 87 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #54 DETECTADO!
+   📊 Área de cambio: 1367 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #54 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 88 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #55 DETECTADO!
+   📊 Área de cambio: 2326 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #55 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 89 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #56 DETECTADO!
+   📊 Área de cambio: 2050 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #56 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 90 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #57 DETECTADO!
+   📊 Área de cambio: 1126 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #57 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 91 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #58 DETECTADO!
+   📊 Área de cambio: 1601 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #58 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 92 publicado exitosamente
+📊 Frame 2493 | FPS: 14.7 | Botellas: 58 | Velocidad: 0.34 bot/seg
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #59 DETECTADO!
+   📊 Área de cambio: 2554 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #59 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 93 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #60 DETECTADO!
+   📊 Área de cambio: 1331 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #60 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 94 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #61 DETECTADO!
+   📊 Área de cambio: 1201 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #61 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 95 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #62 DETECTADO!
+   📊 Área de cambio: 1509 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #62 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 96 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #63 DETECTADO!
+   📊 Área de cambio: 1240 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #63 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 97 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #64 DETECTADO!
+   📊 Área de cambio: 1397 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #64 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 98 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #65 DETECTADO!
+   📊 Área de cambio: 1208 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #65 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 99 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #66 DETECTADO!
+   📊 Área de cambio: 1741 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #66 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 100 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📊 Métricas enviadas: 66 detecciones, 14.7 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 101 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #67 DETECTADO!
+   📊 Área de cambio: 2644 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #67 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 102 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #68 DETECTADO!
+   📊 Área de cambio: 1958 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #68 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 103 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #69 DETECTADO!
+   📊 Área de cambio: 1304 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #69 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 104 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #70 DETECTADO!
+   📊 Área de cambio: 2940 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #70 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 105 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #71 DETECTADO!
+   📊 Área de cambio: 3021 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #71 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 106 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #72 DETECTADO!
+   📊 Área de cambio: 1293 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #72 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 107 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #73 DETECTADO!
+   📊 Área de cambio: 3335 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #73 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 108 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #74 DETECTADO!
+   📊 Área de cambio: 1065 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #74 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 109 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #75 DETECTADO!
+   📊 Área de cambio: 2438 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #75 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 110 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Frame 2569 | FPS: 14.7 | Botellas: 75 | Velocidad: 0.43 bot/seg
+🚀 BOTELLAS RÁPIDO #76 DETECTADO!
+   📊 Área de cambio: 2444 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #76 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 111 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Métricas enviadas: 76 detecciones, 14.7 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 112 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Frame 2644 | FPS: 14.7 | Botellas: 76 | Velocidad: 0.42 bot/seg
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Métricas enviadas: 76 detecciones, 14.7 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 113 publicado exitosamente
+📊 Frame 2719 | FPS: 14.8 | Botellas: 76 | Velocidad: 0.41 bot/seg
+📊 Métricas enviadas: 76 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 114 publicado exitosamente
+📊 Frame 2795 | FPS: 14.8 | Botellas: 76 | Velocidad: 0.40 bot/seg
+📊 Métricas enviadas: 76 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 115 publicado exitosamente
+📊 Frame 2871 | FPS: 14.8 | Botellas: 76 | Velocidad: 0.39 bot/seg
+📊 Métricas enviadas: 76 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 116 publicado exitosamente
+📊 Frame 2947 | FPS: 14.8 | Botellas: 76 | Velocidad: 0.38 bot/seg
+📊 Métricas enviadas: 76 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 117 publicado exitosamente
+📊 Frame 3022 | FPS: 14.8 | Botellas: 76 | Velocidad: 0.37 bot/seg
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #77 DETECTADO!
+   📊 Área de cambio: 1681 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #77 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 118 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #78 DETECTADO!
+   📊 Área de cambio: 3426 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #78 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 119 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #79 DETECTADO!
+   📊 Área de cambio: 1431 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #79 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 120 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #80 DETECTADO!
+   📊 Área de cambio: 1555 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #80 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 121 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #81 DETECTADO!
+   📊 Área de cambio: 1189 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #81 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 122 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #82 DETECTADO!
+   📊 Área de cambio: 1550 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #82 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 123 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #83 DETECTADO!
+   📊 Área de cambio: 1165 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #83 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 124 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #84 DETECTADO!
+   📊 Área de cambio: 2296 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #84 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 125 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #85 DETECTADO!
+   📊 Área de cambio: 2573 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #85 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 126 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📊 Métricas enviadas: 85 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 127 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #86 DETECTADO!
+   📊 Área de cambio: 2010 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #86 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 128 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #87 DETECTADO!
+   📊 Área de cambio: 1587 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #87 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 129 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #88 DETECTADO!
+   📊 Área de cambio: 1268 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #88 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 130 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #89 DETECTADO!
+   📊 Área de cambio: 1579 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #89 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 131 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #90 DETECTADO!
+   📊 Área de cambio: 1562 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #90 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 132 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #91 DETECTADO!
+   📊 Área de cambio: 3199 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #91 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 133 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #92 DETECTADO!
+   📊 Área de cambio: 2345 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #92 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 134 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #93 DETECTADO!
+   📊 Área de cambio: 1793 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #93 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 135 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #94 DETECTADO!
+   📊 Área de cambio: 1285 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #94 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 136 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #95 DETECTADO!
+   📊 Área de cambio: 1044 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #95 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 137 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📊 Frame 3097 | FPS: 14.8 | Botellas: 95 | Velocidad: 0.45 bot/seg
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #96 DETECTADO!
+   📊 Área de cambio: 1120 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #96 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 138 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #97 DETECTADO!
+   📊 Área de cambio: 3513 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #97 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 139 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #98 DETECTADO!
+   📊 Área de cambio: 2328 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #98 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 140 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #99 DETECTADO!
+   📊 Área de cambio: 2116 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #99 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 141 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #100 DETECTADO!
+   📊 Área de cambio: 2675 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #100 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 142 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #101 DETECTADO!
+   📊 Área de cambio: 6571 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #101 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 143 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📊 Métricas enviadas: 101 detecciones, 14.8 FPS
+📤 Mensaje 144 publicado exitosamente
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #102 DETECTADO!
+   📊 Área de cambio: 2957 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #102 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 145 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #103 DETECTADO!
+   📊 Área de cambio: 4492 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #103 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 146 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #104 DETECTADO!
+   📊 Área de cambio: 3451 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #104 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 147 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #105 DETECTADO!
+   📊 Área de cambio: 2641 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #105 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 148 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #106 DETECTADO!
+   📊 Área de cambio: 1601 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #106 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 149 publicado exitosamente
+📊 Frame 3172 | FPS: 14.8 | Botellas: 106 | Velocidad: 0.49 bot/seg
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #107 DETECTADO!
+   📊 Área de cambio: 5191 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #107 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 150 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Métricas enviadas: 107 detecciones, 14.8 FPS
+📤 Mensaje 151 publicado exitosamente
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+🚀 BOTELLAS RÁPIDO #108 DETECTADO!
+   📊 Área de cambio: 1947 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #108 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 152 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #109 DETECTADO!
+   📊 Área de cambio: 2303 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #109 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 153 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #110 DETECTADO!
+   📊 Área de cambio: 2874 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #110 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 154 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #111 DETECTADO!
+   📊 Área de cambio: 4663 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #111 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 155 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #112 DETECTADO!
+   📊 Área de cambio: 2207 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #112 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 156 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📊 Frame 3248 | FPS: 14.8 | Botellas: 112 | Velocidad: 0.51 bot/seg
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #113 DETECTADO!
+   📊 Área de cambio: 3466 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #113 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 157 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #114 DETECTADO!
+   📊 Área de cambio: 1008 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #114 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 158 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #115 DETECTADO!
+   📊 Área de cambio: 6987 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #115 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 159 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Métricas enviadas: 115 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 160 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #116 DETECTADO!
+   📊 Área de cambio: 1030 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #116 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 161 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #117 DETECTADO!
+   📊 Área de cambio: 1759 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #117 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 162 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #118 DETECTADO!
+   📊 Área de cambio: 4391 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #118 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 163 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #119 DETECTADO!
+   📊 Área de cambio: 2532 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #119 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 164 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📊 Frame 3323 | FPS: 14.8 | Botellas: 119 | Velocidad: 0.53 bot/seg
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #120 DETECTADO!
+   📊 Área de cambio: 1111 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #120 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 165 publicado exitosamente
+🚀 BOTELLAS RÁPIDO #121 DETECTADO!
+   📊 Área de cambio: 1548 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #121 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 166 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #122 DETECTADO!
+   📊 Área de cambio: 1412 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #122 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 167 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #123 DETECTADO!
+   📊 Área de cambio: 1144 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #123 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 168 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #124 DETECTADO!
+   📊 Área de cambio: 2817 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #124 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 169 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #125 DETECTADO!
+   📊 Área de cambio: 2459 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #125 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 170 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+🚀 BOTELLAS RÁPIDO #126 DETECTADO!
+   📊 Área de cambio: 1132 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #126 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 171 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📊 Métricas enviadas: 126 detecciones, 14.8 FPS
+📤 Mensaje 172 publicado exitosamente
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+🚀 BOTELLAS RÁPIDO #127 DETECTADO!
+   📊 Área de cambio: 5108 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #127 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 173 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #128 DETECTADO!
+   📊 Área de cambio: 2453 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #128 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 174 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Frame 3398 | FPS: 14.8 | Botellas: 128 | Velocidad: 0.56 bot/seg
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Métricas enviadas: 128 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 175 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+🚀 BOTELLAS RÁPIDO #129 DETECTADO!
+   📊 Área de cambio: 6138 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+📤 MQTT → BOTELLAS #129 enviado a Node-RED
+✅ Mensaje enviado a 'mentor/deteccion/botellas'
+📤 Mensaje 176 publicado exitosamente
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Frame 3474 | FPS: 14.8 | Botellas: 129 | Velocidad: 0.55 bot/seg
+🐌 botellas LENTO detectado entrando en zona
+📤 botellas salió de zona sin contar
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 177 publicado exitosamente
+📊 Frame 3549 | FPS: 14.8 | Botellas: 129 | Velocidad: 0.54 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 178 publicado exitosamente
+📊 Frame 3625 | FPS: 14.8 | Botellas: 129 | Velocidad: 0.53 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 179 publicado exitosamente
+📊 Frame 3700 | FPS: 14.8 | Botellas: 129 | Velocidad: 0.52 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+📤 Mensaje 180 publicado exitosamente
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📊 Frame 3776 | FPS: 14.8 | Botellas: 129 | Velocidad: 0.51 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 181 publicado exitosamente
+📊 Frame 3851 | FPS: 14.8 | Botellas: 129 | Velocidad: 0.50 bot/seg
+🧪 Test manual - Botella #130
+📊 Métricas enviadas: 129 detecciones, 14.6 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 182 publicado exitosamente
+📊 Frame 3865 | FPS: 14.6 | Botellas: 130 | Velocidad: 0.49 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 183 publicado exitosamente
+📊 Frame 4002 | FPS: 14.8 | Botellas: 130 | Velocidad: 0.48 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📊 Frame 4077 | FPS: 14.8 | Botellas: 130 | Velocidad: 0.47 bot/seg
+📤 Mensaje 184 publicado exitosamente
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 185 publicado exitosamente
+📊 Frame 4152 | FPS: 14.8 | Botellas: 130 | Velocidad: 0.46 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📊 Frame 4228 | FPS: 14.8 | Botellas: 130 | Velocidad: 0.46 bot/seg
+📤 Mensaje 186 publicado exitosamente
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 187 publicado exitosamente
+📊 Frame 4304 | FPS: 14.8 | Botellas: 130 | Velocidad: 0.45 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 188 publicado exitosamente
+📊 Frame 4379 | FPS: 14.8 | Botellas: 130 | Velocidad: 0.44 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 189 publicado exitosamente
+📊 Frame 4454 | FPS: 14.8 | Botellas: 130 | Velocidad: 0.43 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 190 publicado exitosamente
+📊 Frame 4529 | FPS: 14.8 | Botellas: 130 | Velocidad: 0.43 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.8 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📊 Frame 4604 | FPS: 14.8 | Botellas: 130 | Velocidad: 0.42 bot/seg
+📤 Mensaje 191 publicado exitosamente
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 192 publicado exitosamente
+📊 Frame 4679 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.41 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 193 publicado exitosamente
+📊 Frame 4755 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.41 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📊 Frame 4831 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.40 bot/seg
+📤 Mensaje 194 publicado exitosamente
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📊 Frame 4906 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.39 bot/seg
+📤 Mensaje 195 publicado exitosamente
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 196 publicado exitosamente
+📊 Frame 4981 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.39 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 197 publicado exitosamente
+📊 Frame 5057 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.38 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 198 publicado exitosamente
+📊 Frame 5132 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.38 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 199 publicado exitosamente
+📊 Frame 5208 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.37 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 200 publicado exitosamente
+📊 Frame 5283 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.37 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📊 Frame 5359 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.36 bot/seg
+📤 Mensaje 201 publicado exitosamente
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 202 publicado exitosamente
+📊 Frame 5435 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.36 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 203 publicado exitosamente
+📊 Frame 5510 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.35 bot/seg
+📊 Métricas enviadas: 129 detecciones, 14.9 FPS
+✅ Mensaje enviado a 'mentor/metricas/tiempo_real'
+📤 Mensaje 204 publicado exitosamente
+📊 Frame 5586 | FPS: 14.9 | Botellas: 130 | Velocidad: 0.35 bot/seg
+📡 Conexión RTSP liberada
+🔧 Estado del sistema: desconectando - Sistema cerrándose normalmente
+✅ Mensaje enviado a 'mentor/sistema/estado'
+📤 Mensaje 205 publicado exitosamente
+📡 MQTT desconectado correctamente. Código: 0
+📡 MQTT desconectado correctamente
+
+✅ RESUMEN BOTELLAS:
+   🍶 TOTAL: 130
+   ⚡ Velocidad: 0.34 obj/seg
+   📊 FPS promedio: 14.8
+   🎯 Método: Detección directa por cambios

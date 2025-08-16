@@ -1,0 +1,142 @@
+nohup: no se tendrá en cuenta la entrada
+🎯 MENTOR MONITOR - Sistema de Detección Inteligente
+Versión: 1.0.0 | Arquitectura modular
+
+🚀 Iniciando detector de BOTELLAS...
+📤 Conectando MQTT para bottle_detector...
+📡 Conectando a broker MQTT: localhost:1883
+✅ MQTT conectado a localhost:1883
+✅ MQTT conectado y habilitado para bottle_detector
+🍶 MENTOR DETECTOR DE BOTELLAS
+============================================================
+📡 rtsp://Mentor2025:123456@192.168.100.27:554/stream2
+⚡ ADAPTATIVO: Rápidos (cambio inmediato) + Lentos (presencia temporal)
+🎯 Optimizado para BOTELLAS
+🔒 INSTANCIA ÚNICA ACTIVA
+📡 Conectando a: rtsp://Mentor2025:123456@192.168.100.27:554/stream2
+✅ CONECTADO al stream RTSP
+✅ CONECTADO - MODO DETECCIÓN BOTELLAS
+📺 V: toggle visual | R: reset | Q/ESC: salir | T: test manual
+📏 DETECTOR DE BOTELLAS configurado:
+   🎯 Línea virtual: X = 320
+   🍶 Zona botellas: X(285-355) Y(120-240)
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #1 DETECTADO!
+   📊 Área de cambio: 2754 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #1 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #2 DETECTADO!
+   📊 Área de cambio: 4706 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #2 enviado a Node-RED
+🚀 BOTELLA RÁPIDO #3 DETECTADO!
+   📊 Área de cambio: 2089 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #3 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #4 DETECTADO!
+   📊 Área de cambio: 1019 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #4 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #5 DETECTADO!
+   📊 Área de cambio: 2730 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #5 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #6 DETECTADO!
+   📊 Área de cambio: 1175 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #6 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #7 DETECTADO!
+   📊 Área de cambio: 2100 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #7 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #8 DETECTADO!
+   📊 Área de cambio: 3440 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #8 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #9 DETECTADO!
+   📊 Área de cambio: 3375 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #9 enviado a Node-RED
+📊 Frame 73 | FPS: 9.9 | Botellas: 9 | Velocidad: 1.22 bot/seg
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #10 DETECTADO!
+   📊 Área de cambio: 1449 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #10 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #11 DETECTADO!
+   📊 Área de cambio: 2735 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #11 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+📊 Frame 149 | FPS: 12.0 | Botellas: 11 | Velocidad: 0.88 bot/seg
+📊 Frame 225 | FPS: 12.9 | Botellas: 11 | Velocidad: 0.63 bot/seg
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #12 DETECTADO!
+   📊 Área de cambio: 1626 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #12 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+🚀 BOTELLA RÁPIDO #13 DETECTADO!
+   📊 Área de cambio: 2480 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
+🔍 DEBUG: tipo_objeto='botella', topic='mentor/deteccion/botella'
+🔍 DEBUG: topics disponibles: {'botella': 'mentor/deteccion/botella', 'cajas': 'mentor/deteccion/cajas', 'sistema': 'mentor/sistema/estado', 'metricas': 'mentor/metricas/tiempo_real'}
+📤 MQTT → BOTELLA #13 enviado a Node-RED
+🐌 botella LENTO detectado entrando en zona
+📊 Frame 300 | FPS: 13.3 | Botellas: 13 | Velocidad: 0.58 bot/seg
+📤 botella salió de zona sin contar
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+📊 Frame 376 | FPS: 13.6 | Botellas: 13 | Velocidad: 0.47 bot/seg
+📊 Frame 451 | FPS: 13.8 | Botellas: 13 | Velocidad: 0.40 bot/seg
+🐌 botella LENTO detectado entrando en zona
+📤 botella salió de zona sin contar
+📊 Frame 528 | FPS: 14.0 | Botellas: 13 | Velocidad: 0.35 bot/seg
+🐌 botella LENTO detectado entrando en zona
+🚀 BOTELLA RÁPIDO #14 DETECTADO!
+   📊 Área de cambio: 1325 píxeles
+   ⚡ Tipo: MOVIMIENTO RÁPIDO
