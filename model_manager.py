@@ -1,596 +1,290 @@
 #!/usr/bin/env python3
 """
-model_manager.py - Gestor Universal de Modelos de IA
-Sistema inteligente para gestión, carga y cambio en caliente de modelos
+model_manager.py - Gestor universal de modelos de IA
+Maneja carga, hot-swapping y gestión de múltiples modelos
 """
 import os
-import threading
 import time
 import logging
+import threading
 from typing import Optional, Dict, Any, List
 from pathlib import Path
-from dataclasses import dataclass, field
-from datetime import datetime
 
-import numpy as np
+from .interfaces import ModelManagerInterface, UniversalModelInterface, Detection
+from .model_detector import UniversalModelDetector
+from .model_adapters import ModelAdapterFactory
 
-from interfaces import (
-    ModelManagerInterface, UniversalModelInterface, ModelInfo, Detection,
-    ModelType, ModelLoadError, InferenceError
-)
-from model_detector import ModelDetector
-
-# Configurar logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-@dataclass
-class ModelStats:
-    """Estadísticas de uso del modelo"""
-    load_time: float = 0.0
-    total_inferences: int = 0
-    total_inference_time: float = 0.0
-    avg_inference_time: float = 0.0
-    last_inference: Optional[datetime] = None
-    errors: int = 0
-    memory_usage_mb: float = 0.0
+class UniversalModelManager(ModelManagerInterface):
+    """Gestor universal que maneja cualquier tipo de modelo de IA"""
     
-    def update_inference(self, inference_time: float):
-        """Actualizar estadísticas de inferencia"""
-        self.total_inferences += 1
-        self.total_inference_time += inference_time
-        self.avg_inference_time = self.total_inference_time / self.total_inferences
-        self.last_inference = datetime.now()
-
-@dataclass
-class ModelEntry:
-    """Entrada de modelo en el manager"""
-    adapter: UniversalModelInterface
-    info: ModelInfo
-    stats: ModelStats = field(default_factory=ModelStats)
-    is_active: bool = False
-    load_timestamp: datetime = field(default_factory=datetime.now)
-
-
-class ModelManager(ModelManagerInterface):
-    """
-    Gestor universal de modelos con soporte para hot-swapping
-    y gestión inteligente de recursos
-    """
-    
-    def __init__(self, max_models: int = 3, auto_cleanup: bool = True):
-        """
-        Inicializar gestor de modelos
+    def __init__(self, config: Dict[str, Any] = None):
+        self.logger = logging.getLogger(__name__)
+        self.config = config or {}
         
-        Args:
-            max_models: Máximo número de modelos en memoria
-            auto_cleanup: Limpiar modelos automáticamente cuando se alcanza el límite
-        """
-        self.detector = ModelDetector()
-        self.models: Dict[str, ModelEntry] = {}
+        # Estado del gestor
+        self.current_adapter: Optional[UniversalModelInterface] = None
         self.current_model_path: Optional[str] = None
+        self.is_loading = False
+        self.last_load_time = 0
         
-        # Configuración
-        self.max_models = max_models
-        self.auto_cleanup = auto_cleanup
+        # Detector automático de modelos
+        self.model_detector = UniversalModelDetector()
         
-        # Threading para operaciones concurrentes
+        # Thread safety
         self._lock = threading.RLock()
-        self._loading = False
         
-        logger.info(f"🎛️  ModelManager inicializado - Max modelos: {max_models}")
+        # Estadísticas
+        self.stats = {
+            'models_loaded': 0,
+            'hot_swaps': 0,
+            'total_predictions': 0,
+            'load_times': [],
+            'errors': 0
+        }
+        
+        # Configuración por defecto
+        self.default_config = {
+            'confidence_threshold': 0.5,
+            'max_detections': 100,
+            'enable_gpu': True,
+            'warm_up_on_load': True,
+            'cache_models': False
+        }
+        
+        # Cache de modelos (opcional)
+        self.model_cache = {} if self.config.get('cache_models', False) else None
+        
+        self.logger.info("🏗️  UniversalModelManager inicializado")
     
-    def load_model(self, model_path: str, **kwargs) -> bool:
+    def load_model(self, model_path: str, config: Dict[str, Any] = None) -> bool:
         """
         Cargar modelo automáticamente detectando su tipo
         
         Args:
-            model_path: Ruta al archivo del modelo
-            **kwargs: Parámetros específicos del modelo
+            model_path: Ruta al modelo
+            config: Configuración específica del modelo
             
         Returns:
-            bool: True si se cargó correctamente
+            True si se cargó exitosamente
         """
         with self._lock:
-            try:
-                logger.info(f"📥 Cargando modelo: {Path(model_path).name}")
-                
-                # Verificar si el modelo ya está cargado
-                if model_path in self.models:
-                    logger.info("✅ Modelo ya está en memoria, activando...")
-                    self.current_model_path = model_path
-                    self.models[model_path].is_active = True
-                    self._deactivate_others(model_path)
-                    return True
-                
-                # Verificar límite de modelos
-                if len(self.models) >= self.max_models:
-                    if self.auto_cleanup:
-                        self._cleanup_oldest_model()
-                    else:
-                        logger.warning(f"⚠️  Límite de modelos alcanzado ({self.max_models})")
-                        return False
-                
-                # Detectar tipo de modelo y obtener adaptador
-                start_time = time.time()
-                adapter = self.detector.get_adapter_for_model(model_path)
-                
-                if not adapter:
-                    logger.error(f"❌ No se pudo crear adaptador para: {model_path}")
-                    return False
-                
-                # Cargar modelo
-                self._loading = True
-                success = adapter.load_model(model_path, **kwargs)
-                self._loading = False
-                
-                if not success:
-                    logger.error(f"❌ Error cargando modelo: {model_path}")
-                    return False
-                
-                # Obtener información del modelo
-                model_info = adapter.get_model_info()
-                if not model_info:
-                    logger.error(f"❌ No se pudo obtener información del modelo: {model_path}")
-                    return False
-                
-                # Crear entrada del modelo
-                load_time = time.time() - start_time
-                stats = ModelStats(load_time=load_time)
-                
-                entry = ModelEntry(
-                    adapter=adapter,
-                    info=model_info,
-                    stats=stats,
-                    is_active=True
-                )
-                
-                # Registrar modelo
-                self.models[model_path] = entry
-                self.current_model_path = model_path
-                self._deactivate_others(model_path)
-                
-                # Estimar uso de memoria
-                self._estimate_memory_usage(entry)
-                
-                logger.info(f"✅ Modelo cargado exitosamente en {load_time:.2f}s")
-                logger.info(f"   📊 Tipo: {model_info.model_type.value}")
-                logger.info(f"   🎯 Clases: {len(model_info.classes)}")
-                logger.info(f"   💾 Memoria estimada: {stats.memory_usage_mb:.1f}MB")
-                
-                return True
-                
-            except Exception as e:
-                self._loading = False
-                logger.error(f"❌ Error cargando modelo {model_path}: {e}")
+            if self.is_loading:
+                self.logger.warning("⚠️  Ya hay un modelo cargándose, esperando...")
                 return False
+            
+            self.is_loading = True
+        
+        try:
+            start_time = time.time()
+            
+            # Verificar que el archivo existe
+            if not os.path.exists(model_path):
+                self.logger.error(f"❌ Archivo de modelo no encontrado: {model_path}")
+                return False
+            
+            self.logger.info(f"🔍 Cargando modelo: {model_path}")
+            
+            # Detectar tipo de modelo automáticamente
+            model_info = self.model_detector.detect_model_type(model_path)
+            if not model_info:
+                self.logger.error(f"❌ No se pudo detectar tipo de modelo: {model_path}")
+                return False
+            
+            self.logger.info(f"🎯 Modelo detectado: {model_info.model_type} ({model_info.framework})")
+            
+            # Verificar caché si está habilitado
+            if self.model_cache and model_path in self.model_cache:
+                self.logger.info("📦 Cargando modelo desde caché...")
+                adapter = self.model_cache[model_path]
+            else:
+                # Crear adaptador apropiado
+                adapter = ModelAdapterFactory.create_adapter(model_info.model_type)
+                if not adapter:
+                    self.logger.error(f"❌ No hay adaptador disponible para: {model_info.model_type}")
+                    return False
+                
+                # Cargar modelo en el adaptador
+                load_config = self._merge_configs(config)
+                if not adapter.load_model(model_path, load_config):
+                    self.logger.error(f"❌ Error cargando modelo en adaptador")
+                    return False
+                
+                # Guardar en caché si está habilitado
+                if self.model_cache:
+                    self.model_cache[model_path] = adapter
+            
+            # Realizar warm-up si está configurado
+            if self.config.get('warm_up_on_load', True):
+                self.logger.info("🔥 Realizando warm-up del modelo...")
+                if not adapter.warm_up():
+                    self.logger.warning("⚠️  Warm-up falló, pero continuando...")
+            
+            # Descargar modelo anterior si existe
+            if self.current_adapter and self.current_adapter != adapter:
+                try:
+                    self.current_adapter.unload_model()
+                except Exception as e:
+                    self.logger.warning(f"⚠️  Error descargando modelo anterior: {e}")
+            
+            # Establecer como modelo actual
+            self.current_adapter = adapter
+            self.current_model_path = model_path
+            
+            # Actualizar estadísticas
+            load_time = time.time() - start_time
+            self.stats['models_loaded'] += 1
+            self.stats['load_times'].append(load_time)
+            self.last_load_time = load_time
+            
+            self.logger.info(f"✅ Modelo cargado exitosamente en {load_time:.2f}s")
+            self.logger.info(f"📊 Clases disponibles: {len(adapter.get_classes())}")
+            
+            return True
+            
+        except Exception as e:
+            self.logger.error(f"❌ Error cargando modelo: {e}")
+            self.stats['errors'] += 1
+            return False
+        finally:
+            self.is_loading = False
     
-    def predict(self, image: np.ndarray, **kwargs) -> List[Detection]:
+    def switch_model(self, model_path: str, config: Dict[str, Any] = None) -> bool:
+        """
+        Cambiar modelo en caliente (hot-swap)
+        
+        Args:
+            model_path: Ruta al nuevo modelo
+            config: Configuración del nuevo modelo
+            
+        Returns:
+            True si el cambio fue exitoso
+        """
+        self.logger.info(f"🔄 Iniciando hot-swap a modelo: {model_path}")
+        
+        # Verificar si ya es el modelo actual
+        if self.current_model_path == model_path:
+            self.logger.info("ℹ️  El modelo solicitado ya está cargado")
+            return True
+        
+        # Realizar cambio
+        success = self.load_model(model_path, config)
+        
+        if success:
+            self.stats['hot_swaps'] += 1
+            self.logger.info("✅ Hot-swap completado exitosamente")
+        else:
+            self.logger.error("❌ Hot-swap falló")
+        
+        return success
+    
+    def get_current_model(self) -> Optional[UniversalModelInterface]:
+        """Obtener adaptador del modelo actual"""
+        return self.current_adapter
+    
+    def predict(self, frame, confidence_threshold: float = None, 
+                max_detections: int = None, **kwargs) -> List[Detection]:
         """
         Realizar predicción con el modelo actual
         
         Args:
-            image: Imagen como array numpy (BGR)
-            **kwargs: Parámetros de inferencia
+            frame: Frame de entrada
+            confidence_threshold: Umbral de confianza (usa default si None)
+            max_detections: Máximo número de detecciones (usa default si None)
+            **kwargs: Argumentos adicionales para el modelo
             
         Returns:
-            List[Detection]: Lista de detecciones
-        """
-        with self._lock:
-            if not self.is_model_loaded():
-                raise InferenceError("No hay modelo activo cargado")
-            
-            current_entry = self.models[self.current_model_path]
-            
-            try:
-                start_time = time.time()
-                
-                # Realizar predicción
-                detections = current_entry.adapter.predict(image, **kwargs)
-                
-                # Actualizar estadísticas
-                inference_time = time.time() - start_time
-                current_entry.stats.update_inference(inference_time)
-                
-                logger.debug(f"🔍 Predicción completada: {len(detections)} detecciones en {inference_time:.3f}s")
-                
-                return detections
-                
-            except Exception as e:
-                current_entry.stats.errors += 1
-                logger.error(f"❌ Error en predicción: {e}")
-                raise InferenceError(f"Error en predicción: {e}")
-    
-    def hot_swap_model(self, new_model_path: str, **kwargs) -> bool:
-        """
-        Cambiar modelo sin interrumpir el servicio
-        
-        Args:
-            new_model_path: Ruta al nuevo modelo
-            **kwargs: Parámetros del nuevo modelo
-            
-        Returns:
-            bool: True si el cambio fue exitoso
-        """
-        logger.info(f"🔄 Iniciando hot-swap hacia: {Path(new_model_path).name}")
-        
-        # Cargar nuevo modelo en background
-        old_model_path = self.current_model_path
-        success = self.load_model(new_model_path, **kwargs)
-        
-        if success:
-            logger.info(f"✅ Hot-swap completado exitosamente")
-            if old_model_path and old_model_path != new_model_path:
-                logger.info(f"   📤 Modelo anterior: {Path(old_model_path).name}")
-            return True
-        else:
-            logger.error(f"❌ Hot-swap falló, manteniendo modelo actual")
-            return False
-    
-    def get_current_model_info(self) -> Optional[ModelInfo]:
-        """
-        Obtener información del modelo actual
-        
-        Returns:
-            ModelInfo: Información del modelo activo o None
-        """
-        with self._lock:
-            if self.current_model_path and self.current_model_path in self.models:
-                return self.models[self.current_model_path].info
-            return None
-    
-    def is_model_loaded(self) -> bool:
-        """
-        Verificar si hay un modelo cargado
-        
-        Returns:
-            bool: True si hay modelo activo
-        """
-        with self._lock:
-            return (self.current_model_path is not None and 
-                   self.current_model_path in self.models and
-                   self.models[self.current_model_path].is_active)
-    
-    def list_loaded_models(self) -> Dict[str, Dict[str, Any]]:
-        """
-        Listar todos los modelos cargados en memoria
-        
-        Returns:
-            Dict: Información de todos los modelos
-        """
-        with self._lock:
-            result = {}
-            for path, entry in self.models.items():
-                result[path] = {
-                    'name': Path(path).name,
-                    'type': entry.info.model_type.value,
-                    'is_active': entry.is_active,
-                    'classes': len(entry.info.classes),
-                    'input_size': entry.info.input_size,
-                    'load_time': entry.stats.load_time,
-                    'total_inferences': entry.stats.total_inferences,
-                    'avg_inference_time': entry.stats.avg_inference_time,
-                    'errors': entry.stats.errors,
-                    'memory_mb': entry.stats.memory_usage_mb,
-                    'last_inference': entry.stats.last_inference.isoformat() if entry.stats.last_inference else None
-                }
-            return result
-    
-    def get_model_stats(self, model_path: Optional[str] = None) -> Optional[ModelStats]:
-        """
-        Obtener estadísticas de un modelo específico o el actual
-        
-        Args:
-            model_path: Ruta del modelo (None para modelo actual)
-            
-        Returns:
-            ModelStats: Estadísticas del modelo o None
-        """
-        with self._lock:
-            target_path = model_path or self.current_model_path
-            if target_path and target_path in self.models:
-                return self.models[target_path].stats
-            return None
-    
-    def unload_model(self, model_path: Optional[str] = None) -> bool:
-        """
-        Descargar un modelo específico o el actual
-        
-        Args:
-            model_path: Ruta del modelo (None para modelo actual)
-            
-        Returns:
-            bool: True si se descargó correctamente
-        """
-        with self._lock:
-            target_path = model_path or self.current_model_path
-            
-            if not target_path or target_path not in self.models:
-                logger.warning(f"⚠️  Modelo no encontrado para descargar: {target_path}")
-                return False
-            
-            try:
-                entry = self.models[target_path]
-                
-                # Descargar modelo
-                entry.adapter.unload_model()
-                
-                # Remover de memoria
-                del self.models[target_path]
-                
-                # Si era el modelo actual, limpiar referencia
-                if target_path == self.current_model_path:
-                    self.current_model_path = None
-                    
-                    # Activar otro modelo si está disponible
-                    if self.models:
-                        next_path = next(iter(self.models.keys()))
-                        self.current_model_path = next_path
-                        self.models[next_path].is_active = True
-                        logger.info(f"🔄 Activado modelo alternativo: {Path(next_path).name}")
-                
-                logger.info(f"✅ Modelo descargado: {Path(target_path).name}")
-                return True
-                
-            except Exception as e:
-                logger.error(f"❌ Error descargando modelo {target_path}: {e}")
-                return False
-    
-    def unload_all_models(self) -> bool:
-        """
-        Descargar todos los modelos
-        
-        Returns:
-            bool: True si se descargaron todos correctamente
-        """
-        with self._lock:
-            success = True
-            model_paths = list(self.models.keys())
-            
-            for path in model_paths:
-                if not self.unload_model(path):
-                    success = False
-            
-            self.current_model_path = None
-            
-            logger.info(f"✅ Descargados {len(model_paths)} modelos")
-            return success
-    
-    def optimize_memory(self) -> bool:
-        """
-        Optimizar uso de memoria descargando modelos menos usados
-        
-        Returns:
-            bool: True si se realizó optimización
-        """
-        with self._lock:
-            if len(self.models) <= 1:
-                return False
-            
-            # Ordenar por uso (menos inferencias primero)
-            sorted_models = sorted(
-                self.models.items(),
-                key=lambda x: (x[1].is_active, x[1].stats.total_inferences)
-            )
-            
-            # Mantener solo los más usados
-            keep_count = max(1, self.max_models // 2)
-            to_remove = sorted_models[:-keep_count]
-            
-            removed = 0
-            for path, entry in to_remove:
-                if not entry.is_active:  # No remover modelo activo
-                    self.unload_model(path)
-                    removed += 1
-            
-            if removed > 0:
-                logger.info(f"🧹 Optimización de memoria: {removed} modelos descargados")
-                return True
-            
-            return False
-    
-    def _deactivate_others(self, active_path: str):
-        """Desactivar todos los modelos excepto el especificado"""
-        for path, entry in self.models.items():
-            entry.is_active = (path == active_path)
-    
-    def _cleanup_oldest_model(self):
-        """Limpiar el modelo más antiguo y menos usado"""
-        if not self.models:
-            return
-        
-        # Encontrar modelo menos prioritario (no activo y menos usado)
-        candidates = [
-            (path, entry) for path, entry in self.models.items()
-            if not entry.is_active
-        ]
-        
-        if not candidates:
-            # Si todos están activos, tomar el más antiguo
-            candidates = list(self.models.items())
-        
-        # Ordenar por prioridad (menos inferencias y más antiguo primero)
-        candidates.sort(key=lambda x: (x[1].stats.total_inferences, x[1].load_timestamp))
-        
-        if candidates:
-            oldest_path = candidates[0][0]
-            logger.info(f"🧹 Limpiando modelo más antiguo: {Path(oldest_path).name}")
-            self.unload_model(oldest_path)
-    
-    def _estimate_memory_usage(self, entry: ModelEntry):
-        """Estimar uso de memoria del modelo"""
-        try:
-            import psutil
-            import os
-            
-            # Obtener uso de memoria actual del proceso
-            process = psutil.Process(os.getpid())
-            memory_mb = process.memory_info().rss / 1024 / 1024
-            
-            # Estimación básica basada en el archivo
-            file_size_mb = os.path.getsize(entry.info.path) / 1024 / 1024
-            
-            # La memoria real suele ser 1.5-3x el tamaño del archivo
-            estimated_mb = file_size_mb * 2
-            
-            entry.stats.memory_usage_mb = estimated_mb
-            
-        except Exception as e:
-            logger.debug(f"No se pudo estimar memoria: {e}")
-            entry.stats.memory_usage_mb = 0.0
-    
-    def get_system_info(self) -> Dict[str, Any]:
-        """
-        Obtener información del sistema y estado del manager
-        
-        Returns:
-            Dict: Información del sistema
-        """
-        info = {
-            'models_loaded': len(self.models),
-            'max_models': self.max_models,
-            'current_model': Path(self.current_model_path).name if self.current_model_path else None,
-            'auto_cleanup': self.auto_cleanup,
-            'is_loading': self._loading,
-            'total_memory_mb': sum(entry.stats.memory_usage_mb for entry in self.models.values())
-        }
-        
-        try:
-            import psutil
-            import os
-            
-            process = psutil.Process(os.getpid())
-            info['system'] = {
-                'cpu_percent': process.cpu_percent(),
-                'memory_mb': process.memory_info().rss / 1024 / 1024,
-                'threads': process.num_threads()
-            }
-        except ImportError:
-            info['system'] = {'info': 'psutil no disponible'}
-        
-        return info
-    
-    def benchmark_model(self, test_image: Optional[np.ndarray] = None, 
-                       iterations: int = 10) -> Dict[str, Any]:
-        """
-        Realizar benchmark del modelo actual
-        
-        Args:
-            test_image: Imagen de prueba (se genera una si no se proporciona)
-            iterations: Número de iteraciones
-            
-        Returns:
-            Dict: Resultados del benchmark
+            Lista de detecciones
         """
         if not self.is_model_loaded():
-            raise InferenceError("No hay modelo cargado para benchmark")
+            self.logger.warning("⚠️  No hay modelo cargado para predicción")
+            return []
         
-        # Generar imagen de prueba si no se proporciona
-        if test_image is None:
-            current_info = self.get_current_model_info()
-            h, w = current_info.input_size[1], current_info.input_size[0]
-            test_image = np.random.randint(0, 255, (h, w, 3), dtype=np.uint8)
-        
-        logger.info(f"🏁 Iniciando benchmark - {iterations} iteraciones")
-        
-        times = []
-        errors = 0
-        
-        for i in range(iterations):
+        try:
+            # Usar valores por defecto si no se especifican
+            if confidence_threshold is None:
+                confidence_threshold = self.config.get('confidence_threshold', 0.5)
+            
+            if max_detections is None:
+                max_detections = self.config.get('max_detections', 100)
+            
+            # Realizar predicción
+            detections = self.current_adapter.predict(frame, confidence_threshold, **kwargs)
+            
+            # Limitar número de detecciones si es necesario
+            if len(detections) > max_detections:
+                # Ordenar por confianza y tomar las mejores
+                detections = sorted(detections, key=lambda x: x.confidence, reverse=True)
+                detections = detections[:max_detections]
+                self.logger.debug(f"🔢 Limitado a {max_detections} detecciones")
+            
+            # Actualizar estadísticas
+            self.stats['total_predictions'] += 1
+            
+            return detections
+            
+        except Exception as e:
+            self.logger.error(f"❌ Error en predicción: {e}")
+            self.stats['errors'] += 1
+            return []
+    
+    def is_model_loaded(self) -> bool:
+        """Verificar si hay un modelo cargado"""
+        return (self.current_adapter is not None and 
+                self.current_adapter.is_loaded())
+    
+    def unload_current_model(self) -> bool:
+        """Descargar modelo actual"""
+        with self._lock:
+            if not self.current_adapter:
+                self.logger.info("ℹ️  No hay modelo para descargar")
+                return True
+            
             try:
-                start_time = time.time()
-                detections = self.predict(test_image)
-                inference_time = time.time() - start_time
-                times.append(inference_time)
+                model_path = self.current_model_path
+                success = self.current_adapter.unload_model()
                 
-                logger.debug(f"   Iteración {i+1}/{iterations}: {inference_time:.3f}s, {len(detections)} detecciones")
+                if success:
+                    self.current_adapter = None
+                    self.current_model_path = None
+                    self.logger.info(f"🗑️  Modelo descargado: {model_path}")
+                else:
+                    self.logger.error("❌ Error descargando modelo")
+                
+                return success
                 
             except Exception as e:
-                errors += 1
-                logger.warning(f"   Error en iteración {i+1}: {e}")
+                self.logger.error(f"❌ Error descargando modelo: {e}")
+                return False
+    
+    def get_model_info(self) -> Optional[Dict[str, Any]]:
+        """Obtener información del modelo actual"""
+        if not self.current_adapter:
+            return None
         
-        if times:
-            results = {
-                'iterations': len(times),
-                'errors': errors,
-                'min_time': min(times),
-                'max_time': max(times),
-                'avg_time': sum(times) / len(times),
-                'median_time': sorted(times)[len(times) // 2],
-                'total_time': sum(times),
-                'fps_avg': 1.0 / (sum(times) / len(times)) if times else 0,
-                'model': Path(self.current_model_path).name
-            }
-            
-            logger.info(f"📊 Benchmark completado:")
-            logger.info(f"   ⚡ FPS promedio: {results['fps_avg']:.1f}")
-            logger.info(f"   ⏱️  Tiempo promedio: {results['avg_time']:.3f}s")
-            logger.info(f"   📈 Min/Max: {results['min_time']:.3f}s / {results['max_time']:.3f}s")
-            
-            return results
-        else:
-            raise InferenceError("Todas las iteraciones del benchmark fallaron")
-    
-    def __enter__(self):
-        """Context manager entry"""
-        return self
-    
-    def __exit__(self, exc_type, exc_val, exc_tb):
-        """Context manager exit - limpiar recursos"""
-        self.unload_all_models()
-        logger.info("✅ ModelManager limpiado")
-    
-    def __del__(self):
-        """Destructor - limpiar recursos"""
         try:
-            self.unload_all_models()
-        except:
-            pass
-
-
-# Función de utilidad para crear manager configurado
-def create_model_manager(max_models: int = 3, auto_cleanup: bool = True) -> ModelManager:
-    """
-    Crear un ModelManager configurado
-    
-    Args:
-        max_models: Máximo número de modelos en memoria
-        auto_cleanup: Limpiar automáticamente cuando se alcanza el límite
-        
-    Returns:
-        ModelManager: Manager configurado
-    """
-    return ModelManager(max_models=max_models, auto_cleanup=auto_cleanup)
-
-
-# Ejemplo de uso
-if __name__ == "__main__":
-    # Crear manager
-    with create_model_manager(max_models=2) as manager:
-        # Cargar modelo
-        model_path = "yolo_model.pt"  # Reemplazar con ruta real
-        
-        if os.path.exists(model_path):
-            success = manager.load_model(model_path)
+            model_info = self.current_adapter.get_model_info()
+            classes = self.current_adapter.get_classes()
             
-            if success:
-                # Información del modelo
-                info = manager.get_current_model_info()
-                print(f"Modelo cargado: {info.model_type.value}")
-                
-                # Benchmark
-                try:
-                    results = manager.benchmark_model(iterations=5)
-                    print(f"FPS: {results['fps_avg']:.1f}")
-                except Exception as e:
-                    print(f"Error en benchmark: {e}")
-                
-                # Estadísticas
-                stats = manager.get_model_stats()
-                print(f"Inferencias totales: {stats.total_inferences}")
-                
-                # Información del sistema
-                system_info = manager.get_system_info()
-                print(f"Modelos cargados: {system_info['models_loaded']}")
-        else:
-            print(f"Archivo de modelo no encontrado: {model_path}")
+            return {
+                'file_path': model_info.file_path,
+                'model_type': model_info.model_type,
+                'framework': model_info.framework,
+                'format': model_info.format,
+                'classes_count': len(classes),
+                'classes': classes[:10],  # Primeras 10 clases
+                'input_shape': model_info.input_shape,
+                'metadata': model_info.metadata,
+                'load_time': self.last_load_time,
+                'is_loaded': True
+            }
+        except Exception as e:
+            self.logger.error(f"❌ Error obteniendo info del modelo: {e}")
+            return None
+    
+    def get_supported_formats(self) -> List[str]:
+        """Obtener formatos de modelo soportados"""
+        return self.model_detector.get_supported_formats()
+    
+    def get_statistics(self) -> Dict[str, Any]:
+        """Obtener estadísticas del gestor"""
+        stats = self.stats.copy()

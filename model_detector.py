@@ -1,60 +1,64 @@
 #!/usr/bin/env python3
 """
-model_detector.py - Auto-detección de tipos de modelo por extensión y contenido
-Sistema inteligente para identificar automáticamente el formato del modelo
+model_detector.py - Auto-detector de tipos de modelos
+Identifica automáticamente el formato y tipo de modelo por extensión y contenido
 """
 import os
-import mimetypes
 import struct
-import logging
 from pathlib import Path
-from typing import Optional, Dict, Any
-from interfaces import ModelDetectorInterface, ModelType, UnsupportedModelError
+from typing import Optional, Dict, List
+import logging
 
-# Configurar logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
+from .interfaces import ModelDetectorInterface, ModelInfo
 
-class ModelDetector(ModelDetectorInterface):
-    """
-    Auto-detector de tipos de modelo
-    Identifica automáticamente el formato del modelo por extensión y contenido
-    """
+class UniversalModelDetector(ModelDetectorInterface):
+    """Auto-detector universal de modelos de IA"""
     
     def __init__(self):
+        self.logger = logging.getLogger(__name__)
+        
         # Mapeo de extensiones a tipos de modelo
-        self.extension_mappings = {
-            # YOLO
-            '.pt': ModelType.YOLO,
-            '.pth': ModelType.PYTORCH,  # Podría ser YOLO o PyTorch puro
-            '.weights': ModelType.YOLO,  # Darknet weights
-            '.cfg': ModelType.YOLO,     # Darknet config (acompañante)
-            
-            # ONNX
-            '.onnx': ModelType.ONNX,
+        self.extension_mapping = {
+            # YOLO/Ultralytics
+            '.pt': 'yolo',
+            '.pth': 'pytorch',  # Puede ser YOLO o PyTorch genérico
+            '.weights': 'darknet',
             
             # TensorFlow
-            '.pb': ModelType.TENSORFLOW,
-            '.tflite': ModelType.TENSORFLOW,
-            '.h5': ModelType.TENSORFLOW,
-            '.keras': ModelType.TENSORFLOW,
+            '.pb': 'tensorflow',
+            '.h5': 'tensorflow',
+            '.tflite': 'tensorflow_lite',
+            '.savedmodel': 'tensorflow',
             
-            # OpenCV DNN
-            '.caffemodel': ModelType.OPENCV_DNN,
-            '.prototxt': ModelType.OPENCV_DNN,
+            # ONNX
+            '.onnx': 'onnx',
+            
+            # PyTorch
+            '.pkl': 'pytorch',
+            '.pickle': 'pytorch',
+            
+            # OpenVINO
+            '.xml': 'openvino',
+            '.bin': 'openvino',
+            
+            # TensorRT
+            '.engine': 'tensorrt',
+            '.plan': 'tensorrt'
         }
         
-        # Signatures de archivos para detección por contenido
-        self.file_signatures = {
-            # ONNX Magic Number
-            b'\x08\x01\x12': ModelType.ONNX,
-            # TensorFlow SavedModel
-            b'\x50\x4b\x03\x04': ModelType.TENSORFLOW,  # ZIP signature (saved_model.pb)
-            # PyTorch pickle
-            b'\x80\x02': ModelType.PYTORCH,
+        # Mapeo de frameworks
+        self.framework_mapping = {
+            'yolo': 'ultralytics',
+            'darknet': 'darknet',
+            'tensorflow': 'tensorflow',
+            'tensorflow_lite': 'tensorflow',
+            'pytorch': 'torch',
+            'onnx': 'onnxruntime',
+            'openvino': 'openvino',
+            'tensorrt': 'tensorrt'
         }
     
-    def detect_model_type(self, model_path: str) -> ModelType:
+    def detect_model_type(self, model_path: str) -> Optional[ModelInfo]:
         """
         Detectar tipo de modelo automáticamente
         
@@ -62,319 +66,284 @@ class ModelDetector(ModelDetectorInterface):
             model_path: Ruta al archivo del modelo
             
         Returns:
-            ModelType: Tipo de modelo detectado
-            
-        Raises:
-            UnsupportedModelError: Si el tipo no es soportado
+            ModelInfo con información detectada o None si no se pudo detectar
         """
         if not os.path.exists(model_path):
-            raise FileNotFoundError(f"Archivo no encontrado: {model_path}")
+            self.logger.error(f"❌ Archivo de modelo no encontrado: {model_path}")
+            return None
         
-        model_path = Path(model_path)
-        
-        logger.info(f"🔍 Detectando tipo de modelo: {model_path.name}")
-        
-        # 1. Detección por extensión
-        extension = model_path.suffix.lower()
-        if extension in self.extension_mappings:
-            detected_type = self.extension_mappings[extension]
-            logger.info(f"✅ Detectado por extensión '{extension}': {detected_type.value}")
+        try:
+            path_obj = Path(model_path)
+            file_extension = path_obj.suffix.lower()
             
-            # Verificación adicional para .pth (PyTorch vs YOLO)
-            if extension == '.pth':
-                detected_type = self._verify_pytorch_model(model_path)
+            self.logger.info(f"🔍 Detectando modelo: {model_path}")
+            self.logger.info(f"📄 Extensión: {file_extension}")
             
-            return detected_type
-        
-        # 2. Detección por contenido de archivo
+            # Detección por extensión
+            model_type = self._detect_by_extension(file_extension)
+            
+            if not model_type:
+                # Detección por contenido si falla la extensión
+                model_type = self._detect_by_content(model_path)
+            
+            if not model_type:
+                self.logger.warning(f"⚠️  No se pudo detectar tipo de modelo para: {model_path}")
+                return None
+            
+            # Crear información del modelo
+            model_info = ModelInfo(
+                file_path=model_path,
+                model_type=model_type,
+                format=file_extension.lstrip('.'),
+                framework=self.framework_mapping.get(model_type, 'unknown'),
+                metadata={}
+            )
+            
+            # Intentar extraer información adicional
+            self._extract_additional_info(model_info)
+            
+            self.logger.info(f"✅ Modelo detectado: {model_type} ({model_info.framework})")
+            return model_info
+            
+        except Exception as e:
+            self.logger.error(f"❌ Error detectando modelo: {e}")
+            return None
+    
+    def _detect_by_extension(self, extension: str) -> Optional[str]:
+        """Detectar tipo por extensión de archivo"""
+        return self.extension_mapping.get(extension)
+    
+    def _detect_by_content(self, model_path: str) -> Optional[str]:
+        """
+        Detectar tipo por contenido del archivo
+        Útil para archivos sin extensión o con extensión incorrecta
+        """
         try:
             with open(model_path, 'rb') as f:
-                header = f.read(16)  # Leer primeros 16 bytes
+                # Leer primeros bytes para identificar formato
+                header = f.read(16)
                 
-                for signature, model_type in self.file_signatures.items():
-                    if header.startswith(signature):
-                        logger.info(f"✅ Detectado por signature: {model_type.value}")
-                        return model_type
+                # ONNX: Comienza con magic number
+                if header.startswith(b'\x08\x01\x12'):
+                    return 'onnx'
+                
+                # TensorFlow SavedModel
+                if b'tensorflow' in header.lower():
+                    return 'tensorflow'
+                
+                # PyTorch: Comienza con número mágico de pickle
+                if header.startswith(b'\x80\x02'):
+                    # Puede ser PyTorch o YOLO (que usa PyTorch)
+                    return self._detect_pytorch_variant(model_path)
+                
+                # TensorFlow Lite
+                if header.startswith(b'TFL3'):
+                    return 'tensorflow_lite'
+                
         except Exception as e:
-            logger.warning(f"⚠️  No se pudo leer archivo para detección por contenido: {e}")
+            self.logger.warning(f"⚠️  Error leyendo contenido del modelo: {e}")
         
-        # 3. Detección por nombre de archivo (heurística)
-        filename_lower = model_path.name.lower()
-        
-        if any(keyword in filename_lower for keyword in ['yolo', 'ultralytics']):
-            logger.info("✅ Detectado por nombre (YOLO)")
-            return ModelType.YOLO
-        
-        if any(keyword in filename_lower for keyword in ['tensorflow', 'tf']):
-            logger.info("✅ Detectado por nombre (TensorFlow)")
-            return ModelType.TENSORFLOW
-        
-        if 'pytorch' in filename_lower or 'torch' in filename_lower:
-            logger.info("✅ Detectado por nombre (PyTorch)")
-            return ModelType.PYTORCH
-        
-        # 4. Detección por estructura de directorio
-        if model_path.is_dir():
-            if (model_path / 'saved_model.pb').exists():
-                logger.info("✅ Detectado SavedModel de TensorFlow")
-                return ModelType.TENSORFLOW
-        
-        # Si llegamos aquí, no pudimos detectar el tipo
-        logger.error(f"❌ No se pudo detectar el tipo de modelo: {model_path}")
-        return ModelType.UNKNOWN
+        return None
     
-    def _verify_pytorch_model(self, model_path: Path) -> ModelType:
+    def _detect_pytorch_variant(self, model_path: str) -> str:
         """
-        Verificar si un archivo .pth es YOLO o PyTorch genérico
-        
-        Args:
-            model_path: Ruta al archivo .pth
-            
-        Returns:
-            ModelType: YOLO o PYTORCH
+        Distinguir entre PyTorch genérico y YOLO
         """
         try:
-            # Intentar cargar como archivo PyTorch
+            # Intentar cargar como torch para inspeccionar estructura
             import torch
             
-            # Cargar solo metadata sin cargar el modelo completo
-            checkpoint = torch.load(model_path, map_location='cpu')
-            
-            # Verificar si tiene estructura típica de YOLO
-            if isinstance(checkpoint, dict):
-                # Buscar claves típicas de YOLO
-                yolo_keys = ['model', 'epoch', 'best_fitness', 'optimizer']
-                if any(key in checkpoint for key in yolo_keys):
-                    logger.info("✅ Verificado como modelo YOLO (.pth)")
-                    return ModelType.YOLO
+            try:
+                model_data = torch.load(model_path, map_location='cpu')
                 
-                # Buscar estructura de clases YOLO
-                if 'model' in checkpoint:
-                    model_keys = str(checkpoint['model'].keys()) if hasattr(checkpoint['model'], 'keys') else str(checkpoint['model'])
-                    if 'Detect' in model_keys or 'SPPF' in model_keys:
-                        logger.info("✅ Verificado como modelo YOLO por estructura")
-                        return ModelType.YOLO
-            
-            logger.info("✅ Verificado como modelo PyTorch genérico")
-            return ModelType.PYTORCH
-            
-        except Exception as e:
-            logger.warning(f"⚠️  No se pudo verificar archivo .pth: {e}")
-            # Por defecto, asumir YOLO para .pth
-            return ModelType.YOLO
-    
-    def get_adapter_for_model(self, model_path: str) -> Optional['UniversalModelInterface']:
-        """
-        Obtener adaptador apropiado para el modelo
-        
-        Args:
-            model_path: Ruta al archivo del modelo
-            
-        Returns:
-            UniversalModelInterface: Adaptador apropiado o None
-        """
-        try:
-            model_type = self.detect_model_type(model_path)
-            
-            if model_type == ModelType.UNKNOWN:
-                logger.error(f"❌ Tipo de modelo desconocido: {model_path}")
-                return None
-            
-            # Importar adaptador dinámicamente para evitar dependencias circulares
-            return self._create_adapter(model_type)
-            
-        except Exception as e:
-            logger.error(f"❌ Error obteniendo adaptador para {model_path}: {e}")
-            return None
-    
-    def _create_adapter(self, model_type: ModelType) -> Optional['UniversalModelInterface']:
-        """
-        Crear adaptador según el tipo de modelo
-        
-        Args:
-            model_type: Tipo de modelo
-            
-        Returns:
-            UniversalModelInterface: Adaptador apropiado
-        """
-        try:
-            if model_type == ModelType.YOLO:
-                from model_adapters import YOLOAdapter
-                logger.info("🎯 Creando adaptador YOLO")
-                return YOLOAdapter()
-            
-            elif model_type == ModelType.TENSORFLOW:
-                from model_adapters import TensorFlowAdapter
-                logger.info("🧠 Creando adaptador TensorFlow")
-                return TensorFlowAdapter()
-            
-            elif model_type == ModelType.PYTORCH:
-                from model_adapters import PyTorchAdapter
-                logger.info("🔥 Creando adaptador PyTorch")
-                return PyTorchAdapter()
-            
-            elif model_type == ModelType.ONNX:
-                from model_adapters import ONNXAdapter
-                logger.info("⚡ Creando adaptador ONNX")
-                return ONNXAdapter()
-            
-            elif model_type == ModelType.OPENCV_DNN:
-                from model_adapters import OpenCVDNNAdapter
-                logger.info("👁️  Creando adaptador OpenCV DNN")
-                return OpenCVDNNAdapter()
-            
-            else:
-                logger.error(f"❌ Adaptador no implementado para: {model_type}")
-                return None
+                # Verificar si tiene estructura típica de YOLO
+                if isinstance(model_data, dict):
+                    # YOLO suele tener estas claves
+                    yolo_keys = ['model', 'epoch', 'date', 'imgsz', 'names']
+                    if any(key in model_data for key in yolo_keys):
+                        return 'yolo'
+                    
+                    # Verificar nombres de clases típicos de YOLO
+                    if 'names' in model_data:
+                        names = model_data['names']
+                        if isinstance(names, dict) and len(names) > 0:
+                            # COCO classes típicas
+                            coco_classes = ['person', 'bicycle', 'car', 'motorcycle', 'airplane']
+                            if any(cls in str(names.values()) for cls in coco_classes):
+                                return 'yolo'
                 
-        except ImportError as e:
-            logger.error(f"❌ No se pudo importar adaptador para {model_type}: {e}")
-            return None
-        except Exception as e:
-            logger.error(f"❌ Error creando adaptador para {model_type}: {e}")
-            return None
+                return 'pytorch'
+                
+            except:
+                # Si falla la carga con torch, asumir PyTorch genérico
+                return 'pytorch'
+                
+        except ImportError:
+            self.logger.warning("⚠️  PyTorch no disponible para detección detallada")
+            return 'pytorch'
     
-    def get_model_info_preview(self, model_path: str) -> Dict[str, Any]:
-        """
-        Obtener información básica del modelo sin cargarlo completamente
-        
-        Args:
-            model_path: Ruta al archivo del modelo
+    def _extract_additional_info(self, model_info: ModelInfo):
+        """Extraer información adicional del modelo según su tipo"""
+        try:
+            if model_info.model_type == 'yolo':
+                self._extract_yolo_info(model_info)
+            elif model_info.model_type == 'tensorflow':
+                self._extract_tensorflow_info(model_info)
+            elif model_info.model_type == 'onnx':
+                self._extract_onnx_info(model_info)
+            elif model_info.model_type == 'pytorch':
+                self._extract_pytorch_info(model_info)
+                
+        except Exception as e:
+            self.logger.warning(f"⚠️  No se pudo extraer información adicional: {e}")
+    
+    def _extract_yolo_info(self, model_info: ModelInfo):
+        """Extraer información específica de modelos YOLO"""
+        try:
+            import torch
+            model_data = torch.load(model_info.file_path, map_location='cpu')
             
-        Returns:
-            Dict: Información básica del modelo
-        """
-        info = {
-            'path': model_path,
-            'exists': os.path.exists(model_path),
-            'size_mb': 0,
-            'detected_type': ModelType.UNKNOWN,
-            'error': None
+            if isinstance(model_data, dict):
+                # Extraer nombres de clases
+                if 'names' in model_data:
+                    model_info.classes = list(model_data['names'].values())
+                
+                # Extraer tamaño de imagen
+                if 'imgsz' in model_data:
+                    imgsz = model_data['imgsz']
+                    if isinstance(imgsz, (list, tuple)) and len(imgsz) >= 2:
+                        model_info.input_shape = (imgsz[0], imgsz[1], 3)
+                
+                # Extraer versión y metadata
+                model_info.metadata.update({
+                    'epoch': model_data.get('epoch'),
+                    'date': model_data.get('date'),
+                    'imgsz': model_data.get('imgsz'),
+                    'model_summary': str(model_data.get('model', {}).get('yaml', ''))[:100]
+                })
+                
+        except Exception as e:
+            self.logger.warning(f"⚠️  Error extrayendo info YOLO: {e}")
+    
+    def _extract_onnx_info(self, model_info: ModelInfo):
+        """Extraer información específica de modelos ONNX"""
+        try:
+            import onnx
+            model = onnx.load(model_info.file_path)
+            
+            # Extraer forma de entrada
+            if model.graph.input:
+                input_shape = []
+                for dim in model.graph.input[0].type.tensor_type.shape.dim:
+                    input_shape.append(dim.dim_value if dim.dim_value > 0 else -1)
+                model_info.input_shape = tuple(input_shape)
+            
+            # Extraer metadata
+            model_info.metadata.update({
+                'ir_version': model.ir_version,
+                'producer_name': model.producer_name,
+                'producer_version': model.producer_version,
+                'num_inputs': len(model.graph.input),
+                'num_outputs': len(model.graph.output)
+            })
+            
+        except Exception as e:
+            self.logger.warning(f"⚠️  Error extrayendo info ONNX: {e}")
+    
+    def _extract_tensorflow_info(self, model_info: ModelInfo):
+        """Extraer información específica de modelos TensorFlow"""
+        try:
+            if model_info.format == 'h5':
+                import tensorflow as tf
+                model = tf.keras.models.load_model(model_info.file_path, compile=False)
+                
+                if model.input_shape:
+                    model_info.input_shape = model.input_shape
+                
+                model_info.metadata.update({
+                    'num_layers': len(model.layers),
+                    'total_params': model.count_params()
+                })
+                
+        except Exception as e:
+            self.logger.warning(f"⚠️  Error extrayendo info TensorFlow: {e}")
+    
+    def _extract_pytorch_info(self, model_info: ModelInfo):
+        """Extraer información específica de modelos PyTorch"""
+        try:
+            import torch
+            model_data = torch.load(model_info.file_path, map_location='cpu')
+            
+            if isinstance(model_data, dict):
+                # Contar parámetros
+                total_params = 0
+                for key, tensor in model_data.items():
+                    if isinstance(tensor, torch.Tensor):
+                        total_params += tensor.numel()
+                
+                model_info.metadata.update({
+                    'total_params': total_params,
+                    'keys': list(model_data.keys())[:10]  # Primeras 10 claves
+                })
+                
+        except Exception as e:
+            self.logger.warning(f"⚠️  Error extrayendo info PyTorch: {e}")
+    
+    def get_supported_formats(self) -> List[str]:
+        """Obtener lista de formatos soportados"""
+        return list(self.extension_mapping.keys())
+    
+    def is_supported_format(self, file_path: str) -> bool:
+        """Verificar si el formato del archivo es soportado"""
+        extension = Path(file_path).suffix.lower()
+        return extension in self.extension_mapping
+    
+    def get_model_summary(self, model_path: str) -> Dict[str, any]:
+        """Obtener resumen completo del modelo"""
+        model_info = self.detect_model_type(model_path)
+        
+        if not model_info:
+            return {"error": "No se pudo detectar el modelo"}
+        
+        file_stats = os.stat(model_path)
+        
+        return {
+            "file_path": model_info.file_path,
+            "file_size_mb": round(file_stats.st_size / (1024 * 1024), 2),
+            "model_type": model_info.model_type,
+            "format": model_info.format,
+            "framework": model_info.framework,
+            "classes": model_info.classes,
+            "input_shape": model_info.input_shape,
+            "metadata": model_info.metadata,
+            "supported": True
         }
-        
-        try:
-            if info['exists']:
-                # Tamaño del archivo
-                info['size_mb'] = os.path.getsize(model_path) / (1024 * 1024)
-                
-                # Tipo detectado
-                info['detected_type'] = self.detect_model_type(model_path)
-                
-                logger.info(f"📋 Preview - {Path(model_path).name}: "
-                           f"{info['detected_type'].value}, {info['size_mb']:.1f}MB")
-            else:
-                info['error'] = 'Archivo no encontrado'
-                
-        except Exception as e:
-            info['error'] = str(e)
-            logger.error(f"❌ Error obteniendo preview de {model_path}: {e}")
-        
-        return info
-    
-    def list_supported_extensions(self) -> Dict[ModelType, list]:
-        """
-        Obtener lista de extensiones soportadas por tipo
-        
-        Returns:
-            Dict: Mapping de tipo a lista de extensiones
-        """
-        supported = {}
-        
-        for ext, model_type in self.extension_mappings.items():
-            if model_type not in supported:
-                supported[model_type] = []
-            supported[model_type].append(ext)
-        
-        return supported
-    
-    def is_supported_model(self, model_path: str) -> bool:
-        """
-        Verificar si el modelo es soportado
-        
-        Args:
-            model_path: Ruta al archivo del modelo
-            
-        Returns:
-            bool: True si es soportado
-        """
-        try:
-            detected_type = self.detect_model_type(model_path)
-            return detected_type != ModelType.UNKNOWN
-        except:
-            return False
 
-# Función de utilidad para uso directo
-def detect_model_type_quick(model_path: str) -> ModelType:
-    """
-    Función de conveniencia para detección rápida
-    
-    Args:
-        model_path: Ruta al modelo
-        
-    Returns:
-        ModelType: Tipo detectado
-    """
-    detector = ModelDetector()
+# Función de utilidad global
+def detect_model_type(model_path: str) -> Optional[ModelInfo]:
+    """Función de conveniencia para detectar tipo de modelo"""
+    detector = UniversalModelDetector()
     return detector.detect_model_type(model_path)
 
-def get_adapter_quick(model_path: str) -> Optional['UniversalModelInterface']:
-    """
-    Función de conveniencia para obtener adaptador rápido
-    
-    Args:
-        model_path: Ruta al modelo
-        
-    Returns:
-        UniversalModelInterface: Adaptador o None
-    """
-    detector = ModelDetector()
-    return detector.get_adapter_for_model(model_path)
+def is_supported_model(model_path: str) -> bool:
+    """Verificar si un modelo es soportado"""
+    detector = UniversalModelDetector()
+    return detector.is_supported_format(model_path)
 
-# Función de test
-def test_model_detection(model_paths: list):
-    """
-    Función para probar detección en múltiples modelos
-    
-    Args:
-        model_paths: Lista de rutas a modelos
-    """
-    detector = ModelDetector()
-    
-    print("\n🧪 PROBANDO DETECCIÓN DE MODELOS")
-    print("=" * 50)
-    
-    for path in model_paths:
-        try:
-            print(f"\n📁 {path}")
-            info = detector.get_model_info_preview(path)
-            
-            if info['exists']:
-                print(f"   ✅ Tipo: {info['detected_type'].value}")
-                print(f"   📊 Tamaño: {info['size_mb']:.1f}MB")
-                
-                adapter = detector.get_adapter_for_model(path)
-                if adapter:
-                    print(f"   🔧 Adaptador: {type(adapter).__name__}")
-                else:
-                    print(f"   ❌ Sin adaptador disponible")
-            else:
-                print(f"   ❌ {info['error']}")
-                
-        except Exception as e:
-            print(f"   ❌ Error: {e}")
-    
-    print("\n📋 EXTENSIONES SOPORTADAS:")
-    supported = detector.list_supported_extensions()
-    for model_type, extensions in supported.items():
-        print(f"   {model_type.value}: {', '.join(extensions)}")
-
+# Prueba rápida
 if __name__ == "__main__":
-    # Ejemplo de uso
-    test_paths = [
-        "yolo_textiles.pt",
-        "modelo_tensorflow.pb",
-        "red_pytorch.pth",
-        "detector.onnx"
-    ]
+    import sys
     
-    test_model_detection(test_paths)
+    if len(sys.argv) > 1:
+        model_path = sys.argv[1]
+        detector = UniversalModelDetector()
+        
+        print(f"🔍 Analizando modelo: {model_path}")
+        summary = detector.get_model_summary(model_path)
+        
+        print("\n📋 RESUMEN DEL MODELO:")
+        for key, value in summary.items():
+            print(f"   {key}: {value}")
+    else:
+        print("Uso: python model_detector.py <ruta_al_modelo>")
+        print(f"Formatos soportados: {UniversalModelDetector().get_supported_formats()}")

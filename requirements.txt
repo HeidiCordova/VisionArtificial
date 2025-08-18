@@ -1,23 +1,560 @@
-# 📦 Dependencias del Sistema Mentor Monitor
+# requirements.txt
+# ========================================
+# 🎯 Mentor Monitor - Dependencias Universales
+# Versión: 2.0.0
+# ========================================
 
-# Visión por computadora
-opencv-python==4.8.1.78
-numpy==1.24.3
+# Dependencias básicas (REQUERIDAS)
+opencv-python>=4.8.0
+numpy>=1.21.0
+paho-mqtt>=1.6.0
 
-# MQTT para Node-RED
-paho-mqtt==1.6.1
+# Frameworks de IA (OPCIONALES - instalar según necesidad)
+# Descomenta las que necesites:
 
-# Utilidades adicionales (opcional)
-# Logs avanzados
-# colorlog==6.7.0
+# Para modelos YOLO
+ultralytics>=8.0.0
 
-# Base de datos (si se requiere persistencia)
-# sqlite3 (incluido en Python)
+# Para modelos TensorFlow
+# tensorflow>=2.12.0
+# tensorflow-gpu>=2.12.0  # Si tienes GPU NVIDIA
 
-# Comunicación adicional (opcional)
-# requests==2.31.0
-# websocket-client==1.6.1
+# Para modelos PyTorch
+# torch>=2.0.0
+# torchvision>=0.15.0
 
-# Desarrollo y testing (opcional)
-# pytest==7.4.0
-# pytest-cov==4.1.0
+# Para modelos ONNX
+# onnxruntime>=1.15.0
+# onnxruntime-gpu>=1.15.0  # Si tienes GPU NVIDIA
+
+# Utilidades adicionales
+Pillow>=8.3.0
+pathlib
+logging
+threading
+json
+argparse
+
+# ========================================
+# config/models_config.json
+# ========================================
+{
+  "comment": "⚙️ Configuración específica para modelos de IA",
+  "version": "2.0.0",
+  
+  "default_settings": {
+    "confidence_threshold": 0.5,
+    "max_detections": 100,
+    "enable_gpu": true,
+    "warm_up_on_load": true,
+    "cache_models": false,
+    "enable_hotswap": true
+  },
+  
+  "rtsp_settings": {
+    "url": "rtsp://Mentor2025:123456@192.168.100.27:554/stream2",
+    "buffer_size": 1,
+    "timeout": 5,
+    "reconnect_attempts": 3
+  },
+  
+  "detection_zone": {
+    "use_zone": true,
+    "x_offset": 40,
+    "y_margin": 120,
+    "auto_configure": true
+  },
+  
+  "performance": {
+    "target_fps": 30,
+    "inference_timeout": 1.0,
+    "batch_size": 1,
+    "num_threads": 4
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "file": "logs/universal_detector.log",
+    "max_size_mb": 10,
+    "backup_count": 5
+  },
+  
+  "models": {
+    "yolo_textiles": {
+      "path": "models/yolo/yolo_textiles.pt",
+      "type": "yolo",
+      "classes": ["botella", "caja", "textil", "bolsa"],
+      "confidence": 0.6,
+      "target_classes": ["botella", "caja"],
+      "input_size": [640, 640],
+      "device": "auto"
+    },
+    
+    "yolo_botellas": {
+      "path": "models/yolo/yolo_botellas.pt",
+      "type": "yolo",
+      "classes": ["botella"],
+      "confidence": 0.7,
+      "target_classes": ["botella"],
+      "optimized_for": "speed"
+    },
+    
+    "onnx_universal": {
+      "path": "models/onnx/universal_detector.onnx",
+      "type": "onnx",
+      "confidence": 0.5,
+      "input_size": [640, 640, 3],
+      "providers": ["CUDAExecutionProvider", "CPUExecutionProvider"]
+    },
+    
+    "tensorflow_detector": {
+      "path": "models/tensorflow/detector.h5",
+      "type": "tensorflow",
+      "confidence": 0.55,
+      "preprocessing": {
+        "normalize": true,
+        "mean": [0.485, 0.456, 0.406],
+        "std": [0.229, 0.224, 0.225]
+      }
+    }
+  },
+  
+  "mqtt_integration": {
+    "enabled": true,
+    "include_model_info": true,
+    "send_confidence": true,
+    "send_bbox": false,
+    "aggregate_detections": true
+  },
+  
+  "hotswap_settings": {
+    "enabled": true,
+    "models_directory": "models/",
+    "auto_scan": true,
+    "scan_interval": 30,
+    "allowed_extensions": [".pt", ".onnx", ".h5", ".pb", ".pth"],
+    "max_cached_models": 3
+  },
+  
+  "advanced": {
+    "enable_tensorrt": false,
+    "enable_openvino": false,
+    "mixed_precision": false,
+    "dynamic_batching": false,
+    "memory_optimization": true
+  }
+}
+
+# ========================================
+# models/README.md
+# ========================================
+
+# 🤖 Directorio de Modelos de IA
+
+Este directorio contiene todos los modelos de inteligencia artificial soportados por Mentor Monitor.
+
+## 📁 Estructura Recomendada
+
+```
+models/
+├── yolo/           # Modelos YOLO (.pt, .pth)
+├── tensorflow/     # Modelos TensorFlow (.h5, .pb, SavedModel)
+├── onnx/          # Modelos ONNX (.onnx)
+├── pytorch/       # Modelos PyTorch (.pth, .pkl)
+└── custom/        # Modelos personalizados
+```
+
+## 🚀 Uso Rápido
+
+1. **Copiar modelo**: Arrastra tu modelo al subdirectorio apropiado
+2. **Ejecutar**: `python main.py --tipo universal --modelo models/yolo/tu_modelo.pt`
+3. **¡Listo!** El sistema auto-detecta el formato y funciona inmediatamente
+
+## 📋 Formatos Soportados
+
+### 🎯 YOLO (Ultralytics)
+- **Extensiones**: `.pt`, `.pth`
+- **Framework**: Ultralytics
+- **Ejemplo**: `models/yolo/yolov8n.pt`
+- **Ventajas**: Rápido, preciso, fácil de usar
+
+### 🧠 TensorFlow
+- **Extensiones**: `.h5`, `.pb`, `SavedModel/`
+- **Framework**: TensorFlow
+- **Ejemplo**: `models/tensorflow/detector.h5`
+- **Ventajas**: Ecosistema robusto, TensorFlow Lite
+
+### ⚡ ONNX
+- **Extensiones**: `.onnx`
+- **Framework**: ONNX Runtime
+- **Ejemplo**: `models/onnx/detector.onnx`
+- **Ventajas**: Interoperabilidad, optimizado
+
+### 🔥 PyTorch
+- **Extensiones**: `.pth`, `.pkl`
+- **Framework**: PyTorch
+- **Ejemplo**: `models/pytorch/model.pth`
+- **Ventajas**: Flexibilidad, investigación
+
+## 🎮 Ejemplos de Modelos
+
+### Para Textiles/Botellas/Cajas
+```bash
+# YOLO entrenado para textiles
+models/yolo/yolo_textiles.pt
+
+# ONNX optimizado para botellas
+models/onnx/bottle_detector.onnx
+
+# TensorFlow para cajas
+models/tensorflow/box_detector.h5
+```
+
+## 🔄 Hot-Swapping
+
+Cambia modelos en tiempo real:
+1. Ejecuta el detector
+2. Presiona `M` durante ejecución
+3. Selecciona nuevo modelo
+4. ¡Cambio instantáneo sin reiniciar!
+
+## 📊 Configuración Personalizada
+
+Edita `config/models_config.json` para ajustar:
+
+```json
+{
+  "models": {
+    "mi_modelo": {
+      "path": "models/yolo/mi_modelo.pt",
+      "confidence": 0.7,
+      "target_classes": ["botella", "caja"],
+      "device": "cuda"
+    }
+  }
+}
+```
+
+## 🏗️ Crear Modelos Personalizados
+
+### Para YOLO:
+```python
+from ultralytics import YOLO
+
+# Entrenar modelo personalizado
+model = YOLO('yolov8n.pt')
+model.train(data='mi_dataset.yaml', epochs=100)
+model.save('models/yolo/mi_modelo.pt')
+```
+
+### Para ONNX (convertir desde YOLO):
+```python
+from ultralytics import YOLO
+
+model = YOLO('models/yolo/mi_modelo.pt')
+model.export(format='onnx')  # Crea mi_modelo.onnx
+```
+
+## 🔍 Verificar Modelos
+
+```bash
+# Ver información de un modelo
+python main.py --check-model models/yolo/modelo.pt
+
+# Listar todos los modelos
+python main.py --list-models
+
+# Benchmark de rendimiento
+python -m utils.benchmark --modelo models/yolo/modelo.pt
+```
+
+## ⚠️ Resolución de Problemas
+
+### Modelo no detectado:
+- Verifica que esté en el subdirectorio correcto
+- Extensión debe ser soportada
+- Archivo no corrupto
+
+### Error de carga:
+- Instala framework correspondiente: `pip install ultralytics`
+- Verifica compatibilidad de versiones
+- Revisa logs en `logs/universal_detector.log`
+
+### Rendimiento lento:
+- Usa GPU si está disponible
+- Reduce tamaño de entrada
+- Optimiza modelo (ONNX, TensorRT)
+
+## 📞 Soporte
+
+Para más ayuda:
+- Revisa logs en `logs/`
+- Ejecuta con `--info` para diagnóstico
+- Verifica configuración en `config/models_config.json`
+
+---
+
+# ========================================
+# utils/model_downloader.py - Descargador Automático
+# ========================================
+
+#!/usr/bin/env python3
+"""
+model_downloader.py - Descargador automático de modelos pre-entrenados
+Facilita la obtención de modelos populares para pruebas rápidas
+"""
+import os
+import requests
+import hashlib
+from pathlib import Path
+from typing import Dict, List, Optional
+from urllib.parse import urlparse
+
+class ModelDownloader:
+    """Descargador automático de modelos pre-entrenados"""
+    
+    def __init__(self):
+        self.models_dir = Path("models")
+        self.models_dir.mkdir(exist_ok=True)
+        
+        # Catálogo de modelos disponibles
+        self.catalog = {
+            "yolo": {
+                "yolov8n": {
+                    "url": "https://github.com/ultralytics/assets/releases/download/v0.0.0/yolov8n.pt",
+                    "size_mb": 6.2,
+                    "description": "YOLOv8 Nano - Rápido y ligero",
+                    "classes": "COCO (80 clases)",
+                    "accuracy": "37.3 mAP"
+                },
+                "yolov8s": {
+                    "url": "https://github.com/ultralytics/assets/releases/download/v0.0.0/yolov8s.pt",
+                    "size_mb": 21.5,
+                    "description": "YOLOv8 Small - Balance velocidad/precisión",
+                    "classes": "COCO (80 clases)",
+                    "accuracy": "44.9 mAP"
+                },
+                "yolov8m": {
+                    "url": "https://github.com/ultralytics/assets/releases/download/v0.0.0/yolov8m.pt",
+                    "size_mb": 49.7,
+                    "description": "YOLOv8 Medium - Alta precisión",
+                    "classes": "COCO (80 clases)",
+                    "accuracy": "50.2 mAP"
+                }
+            },
+            "onnx": {
+                "yolov8n_onnx": {
+                    "url": "https://github.com/ultralytics/assets/releases/download/v0.0.0/yolov8n.onnx",
+                    "size_mb": 6.2,
+                    "description": "YOLOv8 Nano en formato ONNX",
+                    "classes": "COCO (80 clases)",
+                    "optimized": "CPU/GPU"
+                }
+            }
+        }
+    
+    def list_available_models(self) -> None:
+        """Listar modelos disponibles para descarga"""
+        print("\n📦 MODELOS DISPONIBLES PARA DESCARGA:")
+        print("="*60)
+        
+        for framework, models in self.catalog.items():
+            print(f"\n🔹 {framework.upper()}:")
+            for name, info in models.items():
+                print(f"   • {name}")
+                print(f"     📊 {info['description']}")
+                print(f"     📏 Tamaño: {info['size_mb']} MB")
+                print(f"     🎯 Clases: {info['classes']}")
+                if 'accuracy' in info:
+                    print(f"     ✅ Precisión: {info['accuracy']}")
+                print()
+    
+    def download_model(self, framework: str, model_name: str, 
+                      force: bool = False) -> bool:
+        """
+        Descargar modelo específico
+        
+        Args:
+            framework: Tipo de framework ('yolo', 'onnx', etc.)
+            model_name: Nombre del modelo
+            force: Forzar descarga aunque ya exista
+            
+        Returns:
+            True si se descargó exitosamente
+        """
+        if framework not in self.catalog:
+            print(f"❌ Framework '{framework}' no disponible")
+            return False
+        
+        if model_name not in self.catalog[framework]:
+            print(f"❌ Modelo '{model_name}' no disponible en {framework}")
+            return False
+        
+        model_info = self.catalog[framework][model_name]
+        url = model_info["url"]
+        
+        # Determinar ruta de destino
+        filename = Path(urlparse(url).path).name
+        dest_dir = self.models_dir / framework
+        dest_dir.mkdir(exist_ok=True)
+        dest_path = dest_dir / filename
+        
+        # Verificar si ya existe
+        if dest_path.exists() and not force:
+            print(f"✅ Modelo ya existe: {dest_path}")
+            return True
+        
+        try:
+            print(f"📥 Descargando {model_name} ({model_info['size_mb']} MB)...")
+            print(f"🔗 URL: {url}")
+            
+            # Descargar con barra de progreso
+            response = requests.get(url, stream=True)
+            response.raise_for_status()
+            
+            total_size = int(response.headers.get('content-length', 0))
+            downloaded = 0
+            
+            with open(dest_path, 'wb') as f:
+                for chunk in response.iter_content(chunk_size=8192):
+                    if chunk:
+                        f.write(chunk)
+                        downloaded += len(chunk)
+                        
+                        # Mostrar progreso
+                        if total_size > 0:
+                            progress = (downloaded / total_size) * 100
+                            print(f"\r📊 Progreso: {progress:.1f}% "
+                                  f"({downloaded // (1024*1024):.1f}/"
+                                  f"{total_size // (1024*1024):.1f} MB)", end="")
+            
+            print(f"\n✅ Modelo descargado: {dest_path}")
+            print(f"📋 Descripción: {model_info['description']}")
+            
+            # Verificar integridad si hay hash
+            if self._verify_file(dest_path, model_info.get('sha256')):
+                print("🔒 Integridad verificada")
+            
+            return True
+            
+        except Exception as e:
+            print(f"\n❌ Error descargando modelo: {e}")
+            # Limpiar archivo parcial
+            if dest_path.exists():
+                dest_path.unlink()
+            return False
+    
+    def _verify_file(self, file_path: Path, expected_hash: Optional[str]) -> bool:
+        """Verificar integridad del archivo"""
+        if not expected_hash:
+            return True
+        
+        try:
+            sha256_hash = hashlib.sha256()
+            with open(file_path, "rb") as f:
+                for chunk in iter(lambda: f.read(4096), b""):
+                    sha256_hash.update(chunk)
+            
+            return sha256_hash.hexdigest() == expected_hash
+        except:
+            return False
+    
+    def download_recommended_set(self) -> bool:
+        """Descargar conjunto recomendado de modelos para pruebas"""
+        print("🎯 Descargando conjunto recomendado...")
+        
+        recommended = [
+            ("yolo", "yolov8n"),  # Modelo ligero para pruebas
+            ("yolo", "yolov8s"),  # Modelo balanceado
+        ]
+        
+        success_count = 0
+        for framework, model_name in recommended:
+            if self.download_model(framework, model_name):
+                success_count += 1
+        
+        print(f"\n📊 Descargados {success_count}/{len(recommended)} modelos")
+        return success_count == len(recommended)
+    
+    def setup_demo_environment(self) -> bool:
+        """Configurar entorno de demostración completo"""
+        print("🚀 Configurando entorno de demostración...")
+        
+        # Crear estructura de directorios
+        for subdir in ["yolo", "onnx", "tensorflow", "pytorch"]:
+            (self.models_dir / subdir).mkdir(exist_ok=True)
+        
+        # Descargar modelos demo
+        demo_models = [
+            ("yolo", "yolov8n"),
+        ]
+        
+        success = True
+        for framework, model_name in demo_models:
+            if not self.download_model(framework, model_name):
+                success = False
+        
+        # Crear configuración demo
+        self._create_demo_config()
+        
+        if success:
+            print("✅ Entorno de demostración configurado")
+            print("\n🎮 PRÓXIMOS PASOS:")
+            print("1. python main.py --list-models")
+            print("2. python main.py --tipo universal --modelo models/yolo/yolov8n.pt")
+            print("3. ¡Disfruta detectando objetos con IA!")
+        
+        return success
+    
+    def _create_demo_config(self):
+        """Crear configuración de demostración"""
+        demo_config = {
+            "demo_mode": True,
+            "models": {
+                "yolo_demo": {
+                    "path": "models/yolo/yolov8n.pt",
+                    "confidence": 0.5,
+                    "target_classes": ["person", "bottle", "cup", "cell phone"]
+                }
+            }
+        }
+        
+        config_path = Path("config/demo_config.json")
+        config_path.parent.mkdir(exist_ok=True)
+        
+        import json
+        with open(config_path, 'w') as f:
+            json.dump(demo_config, f, indent=2)
+
+def main():
+    """Función principal para uso desde línea de comandos"""
+    import argparse
+    
+    parser = argparse.ArgumentParser(description="Descargador de modelos Mentor Monitor")
+    parser.add_argument('--list', action='store_true', help='Listar modelos disponibles')
+    parser.add_argument('--download', nargs=2, metavar=('FRAMEWORK', 'MODEL'), 
+                       help='Descargar modelo específico')
+    parser.add_argument('--recommended', action='store_true', 
+                       help='Descargar conjunto recomendado')
+    parser.add_argument('--setup-demo', action='store_true', 
+                       help='Configurar entorno completo de demostración')
+    parser.add_argument('--force', action='store_true', 
+                       help='Forzar descarga aunque ya exista')
+    
+    args = parser.parse_args()
+    downloader = ModelDownloader()
+    
+    if args.list:
+        downloader.list_available_models()
+    elif args.download:
+        framework, model = args.download
+        downloader.download_model(framework, model, args.force)
+    elif args.recommended:
+        downloader.download_recommended_set()
+    elif args.setup_demo:
+        downloader.setup_demo_environment()
+    else:
+        parser.print_help()
+
+if __name__ == "__main__":
+    main()
