@@ -13,7 +13,7 @@ from pathlib import Path
 from .base_detector import BaseDetector
 from .rtsp_manager import RTSPManager
 from .model_manager import UniversalModelManager
-from .interfaces import Detection
+from ..interfaces import Detection
 
 class UniversalDetector(BaseDetector):
     """Detector universal que soporta cualquier modelo de IA"""
